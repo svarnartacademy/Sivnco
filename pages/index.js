@@ -1,597 +1,973 @@
-import React, { useState, useEffect } from 'react';
-import Head from 'next/head';
-import Link from 'next/link';
-import { useRouter } from 'next/router';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
-import Seo from '../components/Seo';
-import RoleLensBar from '../components/storyboard/RoleLensBar';
-import VisualTimeline from '../components/storyboard/VisualTimeline';
-import Interactive3DStudio from '../components/3d-pack-studio/Interactive3DStudio';
-import {
-  PROFILE,
-  ROLE_LENSES,
-  PROOF_METRICS,
-  STORYBOARDS
-} from '../lib/portfolioData';
+import fs from 'fs'
+import path from 'path'
+import Head from 'next/head'
+import Script from 'next/script'
+import dynamic from 'next/dynamic'
+import StartProjectButton from '@/components/demo'
 
-const HERO_SHOWCASE_ITEMS = [
-  {
-    title: 'Desi Energy Bar',
-    tag: 'LIGHTNING BLUE ROTOGRAVURE',
-    format: '142 × 154 mm Center-Seal Pouch',
-    image: '/images/jusamazin/desi_bar/studio_render_a.jpg',
-    href: '/jusamazin/desi-energy-bar'
-  },
-  {
-    title: '30-Second Almond Drink',
-    tag: 'ROYAL PURPLE SACHET & CARTON',
-    format: '40 × 120 mm Preformed Sachet',
-    image: '/images/jusamazin/management/almond_milk.jpg',
-    href: '/campaigns#almond-milk'
-  },
-  {
-    title: 'Festive Luxury Gifting',
-    tag: 'GOLD FOILED RIGID DRAWER TRAY',
-    format: 'Custom E-Flute Rigid Hamper Box',
-    image: '/images/jusamazin/gifting/red_ethnic_tray.png',
-    href: '/jusamazin/gifting'
+
+
+// Mobile-responsive overrides injected directly from Next.js (always fresh, not from index.html)
+const MOBILE_CSS = `
+  /* ======================================================= */
+  /* SIVNCO SIGNATURE PALETTE & 2-FONT HIERARCHY             */
+  /* ======================================================= */
+  :root, html, body {
+    --bg-color: #0A0906 !important;
+    background-color: #0A0906 !important;
+    background: #0A0906 !important;
+    color: #F0EDE6 !important;
+    font-family: 'Urbanist', sans-serif !important;
+    --f-display: 'Doto', sans-serif !important;
+    --f-serif: 'Urbanist', sans-serif !important;
+    --f-mono: 'Urbanist', sans-serif !important;
+    --f-sans: 'Urbanist', sans-serif !important;
   }
-];
+  .main-wrap {
+    background-color: #0A0906 !important;
+  }
+  .footer-fixed {
+    background: #0A0906 !important;
+  }
+  .hero-blur-fade {
+    background: linear-gradient(to bottom, transparent 0%, rgba(10,9,6,0.3) 30%, rgba(10,9,6,0.75) 60%, #0A0906 100%) !important;
+  }
 
-export default function Home() {
-  const router = useRouter();
-  const [selectedRole, setSelectedRole] = useState('packaging');
-  const [activeSlide, setActiveSlide] = useState(0);
+  /* ======================================================= */
+  /* HOVER GLOW EFFECTS — radial gradient on interactive cards */
+  /* ======================================================= */
 
-  // Sync role lens with URL query param if present
-  useEffect(() => {
-    if (router.query.role && ROLE_LENSES[router.query.role]) {
-      setSelectedRole(router.query.role);
+  .glass-card,
+  .role-card,
+  .svarnart-chip,
+  .etym-part,
+  .cs-img-slot,
+  .cs-ba-side,
+  .etymology-grid {
+    position: relative !important;
+    overflow: hidden !important;
+  }
+
+  .glass-card::after,
+  .role-card::after,
+  .svarnart-chip::after,
+  .etym-part::after,
+  .cs-img-slot::after,
+  .cs-ba-side::after {
+    content: '' !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: radial-gradient(circle at 50% 0%, rgba(212,96,10,0.12), transparent 70%) !important;
+    opacity: 0 !important;
+    transition: opacity 0.4s ease !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+  }
+
+  .glass-card:hover::after,
+  .role-card:hover::after,
+  .svarnart-chip:hover::after,
+  .etym-part:hover::after,
+  .cs-img-slot:hover::after,
+  .cs-ba-side:hover::after {
+    opacity: 1 !important;
+  }
+
+  /* ======================================================= */
+  /* ZERO-STROKE HALO & GLOW BUTTON SYSTEM (TASTE & IMPECCABLE) */
+  /* Replaces hard stroke weights with atmospheric light blooms */
+  /* ======================================================= */
+
+  /* Global Button & CTA Base: Zero stroke weight, tactile spring */
+  button, .nav-cta, .studio-sku-btn, .studio-light-btn, .nav-chat-btn, .cv-download-btn, a[download] {
+    border: none !important;
+    outline: none !important;
+    cursor: pointer !important;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, background 0.3s ease, color 0.3s ease !important;
+  }
+
+  /* Tactile Press Sensory Feedback (Impeccable Delight) */
+  button:active, .nav-cta:active, .studio-sku-btn:active, .studio-light-btn:active, .nav-chat-btn:active, .cv-download-btn:active, a[download]:active {
+    transform: scale(0.97) !important;
+  }
+
+  /* Accessible Focus Halo (No harsh blue browser outline) */
+  button:focus-visible, .nav-cta:focus-visible, .studio-sku-btn:focus-visible, .studio-light-btn:focus-visible, .nav-chat-btn:focus-visible {
+    box-shadow: 0 0 0 3px rgba(212, 96, 10, 0.6), 0 0 25px rgba(212, 96, 10, 0.5) !important;
+  }
+
+  /* Primary CTA Halo Capsule */
+  .nav-cta {
+    position: relative !important;
+    overflow: hidden !important;
+    background: linear-gradient(135deg, rgba(212, 96, 10, 0.28) 0%, rgba(212, 96, 10, 0.1) 100%) !important;
+    color: #F0EDE6 !important;
+    box-shadow: 0 0 24px -2px rgba(212, 96, 10, 0.4), 0 4px 16px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    border-radius: 999px !important;
+    padding: 0.85rem 1.8rem !important;
+    font-weight: 600 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-decoration: none !important;
+  }
+  .nav-cta:hover {
+    background: linear-gradient(135deg, rgba(212, 96, 10, 0.45) 0%, rgba(212, 96, 10, 0.2) 100%) !important;
+    color: #FFF !important;
+    transform: translateY(-2px) scale(1.02) !important;
+    box-shadow: 0 0 38px 6px rgba(212, 96, 10, 0.65), 0 8px 24px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+  }
+
+  /* 3D Studio SKU Selector Buttons — Borderless Floating Cards */
+  .studio-sku-btn {
+    border: none !important;
+    background: rgba(255, 255, 255, 0.035) !important;
+    color: var(--text-muted) !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    border-radius: 14px !important;
+  }
+  .studio-sku-btn:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #FFF !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 0 20px -2px rgba(212, 96, 10, 0.3), 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+  }
+  .studio-sku-btn.active {
+    background: linear-gradient(135deg, rgba(212, 96, 10, 0.3) 0%, rgba(212, 96, 10, 0.1) 100%) !important;
+    color: #FFF !important;
+    box-shadow: 0 0 30px 3px rgba(212, 96, 10, 0.5), 0 0 12px rgba(212, 96, 10, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+  }
+
+  /* 3D Studio Lighting Mode Buttons — Borderless Halo Pills */
+  .studio-light-btn {
+    border: none !important;
+    background: rgba(255, 255, 255, 0.035) !important;
+    color: var(--text-muted) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    border-radius: 10px !important;
+  }
+  .studio-light-btn:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #FFF !important;
+    box-shadow: 0 0 16px rgba(212, 96, 10, 0.3) !important;
+  }
+  .studio-light-btn.active {
+    background: radial-gradient(circle at 50% 50%, rgba(212, 96, 10, 0.38) 0%, rgba(212, 96, 10, 0.15) 100%) !important;
+    color: #FFF !important;
+    box-shadow: 0 0 24px 3px rgba(212, 96, 10, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  }
+
+  /* Download CV & Secondary Action Pills */
+  .cv-download-btn, a[download] {
+    border: none !important;
+    background: rgba(240, 237, 230, 0.06) !important;
+    color: #F0EDE6 !important;
+    box-shadow: 0 0 20px -2px rgba(212, 96, 10, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+    border-radius: 999px !important;
+    text-decoration: none !important;
+  }
+  .cv-download-btn:hover, a[download]:hover {
+    background: linear-gradient(135deg, rgba(212, 96, 10, 0.32) 0%, rgba(212, 96, 10, 0.12) 100%) !important;
+    color: #FFF !important;
+    transform: translateY(-2px) scale(1.02) !important;
+    box-shadow: 0 0 32px 4px rgba(212, 96, 10, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  }
+
+  /* Interactive Chips & Badges */
+  .chip, .hero-pill {
+    border: none !important;
+    background: rgba(240, 237, 230, 0.05) !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    transition: all 0.3s ease !important;
+  }
+  .chip:hover, .hero-pill:hover {
+    background: rgba(212, 96, 10, 0.18) !important;
+    box-shadow: 0 0 20px 2px rgba(212, 96, 10, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    color: #FFF !important;
+  }
+
+  /* Subtle card glow on hover */
+  .glass-card:hover,
+  .role-card:hover,
+  .svarnart-chip:hover,
+  .cs-img-slot:hover {
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 30px rgba(212,96,10,0.18) !important;
+  }
+
+  /* ======================================================= */
+  /* FLUIDIC ORGANIC CARDS & METRIC CAPSULES (NO MORE BOXY)  */
+  /* ======================================================= */
+  .metrics-grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 1.2rem !important;
+    background: transparent !important;
+    border: none !important;
+  }
+
+  .metric-card {
+    flex: 1 1 200px !important;
+    background: rgba(240, 237, 230, 0.03) !important;
+    border: 1px solid rgba(240, 237, 230, 0.1) !important;
+    border-radius: 9999px !important;
+    padding: 1.8rem 2.5rem !important;
+    backdrop-filter: blur(24px) !important;
+    -webkit-backdrop-filter: blur(24px) !important;
+    text-align: center !important;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease !important;
+  }
+
+  .metric-card:hover {
+    transform: translateY(-5px) !important;
+    border-color: rgba(212, 96, 10, 0.45) !important;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), 0 0 24px rgba(212, 96, 10, 0.15) !important;
+  }
+
+  .glass-card {
+    border-radius: 32px !important;
+    backdrop-filter: blur(28px) !important;
+    -webkit-backdrop-filter: blur(28px) !important;
+    border: 1px solid rgba(240, 237, 230, 0.1) !important;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease !important;
+  }
+
+  .glass-card:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6) !important;
+  }
+
+  .role-card {
+    border-radius: 36px !important;
+    backdrop-filter: blur(24px) !important;
+    -webkit-backdrop-filter: blur(24px) !important;
+    border: 1px solid rgba(240, 237, 230, 0.1) !important;
+  }
+
+  .vc-card {
+    border-radius: 28px !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(240, 237, 230, 0.1) !important;
+  }
+
+  .vc-rejected-card, .vc-ext-card {
+    border-radius: 24px !important;
+  }
+
+  /* ======================================================= */
+  /* TESTIMONIALS AESTHETIC & CARD HIERARCHY                 */
+  /* ======================================================= */
+  .section.testi-section {
+    position: relative !important;
+  }
+  .testi-card {
+    background: linear-gradient(145deg, rgba(26, 22, 16, 0.88) 0%, rgba(14, 12, 9, 0.96) 100%) !important;
+    border: 1px solid rgba(240, 237, 230, 0.08) !important;
+    border-radius: 24px !important;
+    padding: 2.2rem 2rem !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 20px -4px rgba(212, 96, 10, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+  }
+  .testi-card:hover {
+    transform: translateY(-6px) !important;
+    border-color: rgba(212, 96, 10, 0.35) !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 35px rgba(212, 96, 10, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  }
+  .testi-header {
+    display: flex !important;
+    align-items: center !important;
+    gap: 1rem !important;
+    margin-bottom: 1.2rem !important;
+  }
+  .testi-avatar {
+    width: 46px !important;
+    height: 46px !important;
+    border-radius: 50% !important;
+    background: radial-gradient(circle at 50% 50%, rgba(212,96,10,0.4) 0%, rgba(212,96,10,0.15) 100%) !important;
+    color: #FFF !important;
+    border: none !important;
+    box-shadow: 0 0 18px rgba(212,96,10,0.4), inset 0 1px 0 rgba(255,255,255,0.3) !important;
+    font-family: 'Urbanist', sans-serif !important;
+    font-weight: 800 !important;
+    font-size: 1rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
+  .testi-name {
+    font-family: 'Urbanist', sans-serif !important;
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+    color: #FFF !important;
+    letter-spacing: 0.02em !important;
+  }
+  .testi-title {
+    font-family: 'Urbanist', sans-serif !important;
+    font-size: 0.8rem !important;
+    color: rgba(240, 237, 230, 0.65) !important;
+    margin-top: 0.15rem !important;
+  }
+  .testi-company-link {
+    font-family: 'Urbanist', sans-serif !important;
+    font-size: 0.58rem !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    color: #D4600A !important;
+    background: rgba(212, 96, 10, 0.12) !important;
+    border: none !important;
+    border-radius: 999px !important;
+    padding: 0.22rem 0.65rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.35rem !important;
+    margin-top: 0.4rem !important;
+    box-shadow: 0 0 10px rgba(212,96,10,0.2) !important;
+    text-decoration: none !important;
+  }
+  .testi-quote {
+    color: #D4600A !important;
+    font-size: 2.2rem !important;
+    line-height: 1 !important;
+    margin: 0.6rem 0 0.3rem !important;
+    opacity: 0.75 !important;
+    font-family: 'Urbanist', sans-serif !important;
+  }
+  .testi-body {
+    font-family: 'Urbanist', sans-serif !important;
+    font-size: 0.96rem !important;
+    line-height: 1.8 !important;
+    color: #F0EDE6 !important;
+    font-weight: 400 !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* ======================================================= */
+  /* SIVNCO MOBILE RESPONSIVE — injected by pages/index.js   */
+  /* ======================================================= */
+
+  .hero-section {
+    align-items: flex-start !important;
+  }
+  .hero-split {
+    min-height: auto !important;
+    align-items: flex-start !important;
+    padding-top: 0 !important;
+  }
+  .hero-left, .hero-right {
+    padding-top: 0 !important;
+  }
+
+  @media(max-width:1024px) {
+    .hero-section { align-items: flex-start !important; }
+    .h-massive { font-size: clamp(3.2rem, 10vw, 8rem) !important; line-height: 0.98 !important; }
+    .hero-stats-bar { gap: 2rem; }
+    .hero-split { grid-template-columns: 1fr !important; gap: 3rem !important; }
+    .hero-right { border-left: none !important; border-top: 1px solid var(--glass-border) !important; padding-left: 0 !important; padding-top: 2.5rem !important; }
+    .glass-card.project-card { grid-column: span 12 !important; min-height: 320px !important; height: auto !important; padding: 2.4rem 2rem !important; }
+    #horizontal-sec { overflow: visible !important; padding: 6vh 0 !important; }
+    .h-sticky { height: auto !important; display: block !important; }
+    .h-container { display: flex !important; flex-direction: column !important; width: 100% !important; padding: 0 4vw !important; gap: 2rem !important; }
+    .h-container > div:first-child { width: 100% !important; }
+    .role-card { width: 100% !important; min-height: auto !important; padding: 2.5rem 2rem !important; flex-shrink: unset !important; }
+    .role-card h3 { font-size: clamp(1.8rem, 5vw, 2.8rem) !important; }
+    .footer-grid { grid-template-columns: 1fr !important; gap: 2.5rem !important; }
+    .testimonials-grid { display: flex !important; flex-direction: column !important; gap: 1.5rem !important; width: 100% !important; }
+    .testi-card { width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; transform: none !important; }
+    .vc-grid { grid-template-columns: 1fr !important; gap: 2rem !important; }
+    .vc-rejected-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 1.2rem !important; }
+    .vc-rejected-card:last-child { grid-column: span 2 !important; }
+    .vc-campaign-ext { grid-template-columns: repeat(2, 1fr) !important; gap: 1.2rem !important; }
+    .vc-ext-card:last-child { grid-column: span 2 !important; }
+    #principles .glass-card { padding: 2rem 1.6rem !important; }
+    .studio-3d-box { grid-template-columns: 1fr !important; gap: 1.5rem !important; padding: 1.5rem !important; }
+
+    /* Unpin fixed curtain footer on tablets & mobile to prevent content cutoff */
+    .footer-fixed {
+      position: relative !important;
+      height: auto !important;
+      min-height: unset !important;
+      bottom: unset !important;
+      left: unset !important;
+      right: unset !important;
+      padding: 4rem 0 3rem !important;
+      overflow-y: visible !important;
+      display: block !important;
     }
-  }, [router.query.role]);
+    .main-wrap {
+      margin-bottom: 0 !important;
+    }
+    .nav-chat-panel-body {
+      height: min(520px, calc(100dvh - 5.5rem)) !important;
+      max-height: 520px !important;
+    }
+  }
 
-  // Rotate hero showcase items automatically every 5.5s
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % HERO_SHOWCASE_ITEMS.length);
-    }, 5500);
-    return () => clearInterval(timer);
-  }, []);
+  /* Mobile */
+  @media(max-width:768px) {
+    /* Top bar */
+    .top-bar {
+      font-size: 0.55rem !important;
+      padding: 0.4rem 3vw !important;
+      flex-wrap: wrap !important;
+      gap: 0.3rem !important;
+      justify-content: center !important;
+      text-align: center !important;
+    }
 
-  const handleRoleSelect = (roleId) => {
-    setSelectedRole(roleId);
-    router.replace({ pathname: '/', query: { role: roleId } }, undefined, { shallow: true });
-  };
+    /* Hero */
+    .hero-section { height: auto !important; min-height: 100vh !important; padding-top: calc(5.5rem + var(--sat, 0px)) !important; padding-bottom: 3rem !important; }
+    .h-massive { font-size: clamp(2.4rem, 11vw, 7rem) !important; line-height: 0.98 !important; word-break: break-word !important; }
+    .h-large { font-size: clamp(1.8rem, 8vw, 4.2rem) !important; }
+    .hero-roles { gap: 0.8rem !important; font-size: 0.6rem !important; margin-top: 1.8rem !important; flex-wrap: wrap !important; }
+    .hero-stats-bar { gap: 1.5rem !important; margin-top: 2.5rem !important; flex-direction: column !important; align-items: flex-start !important; }
+    .hero-stat-num { font-size: clamp(2rem, 8vw, 3.5rem) !important; }
+    .hero-float-tag { display: none !important; }
+    .hero-line-h { display: none !important; }
+    .hero-pill { font-size: 0.6rem !important; padding: 0.3rem 0.8rem !important; margin-bottom: 1.5rem !important; }
 
-  const currentLens = ROLE_LENSES[selectedRole] || ROLE_LENSES.packaging;
-  const orderedStoryboards = currentLens.storyOrder.map((key) => STORYBOARDS[key]);
+    /* Section spacing */
+    .section { padding: 7vh 0 !important; }
+    .container { padding: 0 4vw !important; }
 
+    /* Project gallery — single column */
+    .glass-card.project-card { grid-column: span 12 !important; min-height: 260px !important; height: auto !important; width: 100% !important; padding: 1.8rem 1.4rem !important; }
+
+    /* Metrics */
+    .metrics-grid { grid-template-columns: repeat(2, 1fr) !important; }
+
+    /* Mosaic Slots */
+    .cs-img-mosaic { grid-template-columns: 1fr 1fr !important; grid-template-rows: auto !important; gap: 0.8rem !important; }
+    .cs-img-slot { min-height: 200px !important; }
+    .cs-img-slot.tall { grid-row: span 1 !important; }
+    .cs-img-slot#csImg_motion { grid-column: span 2 !important; min-height: 200px !important; }
+
+    /* Visual Concepts on Mobile */
+    .vc-card { padding: 1.6rem 1.2rem !important; }
+    .vc-rejected-card { padding: 1.4rem 1rem !important; }
+    .vc-ext-card { padding: 1.4rem 1rem !important; }
+    .testi-card { padding: 1.8rem 1.3rem !important; }
+    #principles .glass-card { padding: 1.5rem 1.2rem !important; }
+
+    /* -- FOUR ROLES HORIZONTAL SCROLL -> VERTICAL STACK -- */
+    #horizontal-sec { overflow: visible !important; padding: 5vh 0 !important; }
+    .h-sticky { height: auto !important; display: block !important; }
+    .h-container {
+      display: flex !important;
+      flex-direction: column !important;
+      width: 100% !important;
+      padding: 0 4vw !important;
+      gap: 1.6rem !important;
+    }
+    .h-container > div:first-child { width: 100% !important; }
+    .role-card {
+      width: 100% !important;
+      min-height: auto !important;
+      padding: 2rem 1.4rem !important;
+      flex-shrink: unset !important;
+    }
+    .role-card h3 { font-size: clamp(1.5rem, 6vw, 2.2rem) !important; }
+
+    /* -- SVARNART SECTION -- */
+    .svarnart-grid {
+      grid-template-columns: 1fr !important;
+      gap: 2rem !important;
+    }
+    .svarnart-grid > div:last-child { padding-top: 0 !important; }
+    .etymology-grid {
+      grid-template-columns: 1fr !important;
+      gap: 0 !important;
+    }
+    .etym-part {
+      border-right: none !important;
+      border-bottom: 1px solid rgba(240,237,230,0.12) !important;
+      padding: 1.2rem 0 !important;
+    }
+    .etym-part:last-child { border-bottom: none !important; }
+    .etym-connector { border-right: none !important; padding: 0.6rem 0 !important; display: none !important; }
+    .etym-word { font-size: 1.8rem !important; }
+    .svarnart-section::before { font-size: clamp(4rem, 20vw, 12rem) !important; }
+
+    /* -- ART COMMISSION -- */
+    .art-comm-grid {
+      grid-template-columns: 1fr !important;
+      gap: 2rem !important;
+    }
+
+    /* Make contact form full width */
+    #contactForm {
+      width: 100% !important;
+    }
+    #contactForm > div:first-child {
+      grid-template-columns: 1fr !important;
+    }
+    .footer-fixed h2 {
+      font-size: clamp(2.2rem, 9vw, 4.5rem) !important;
+      line-height: 1 !important;
+    }
+    .footer-fixed > div > div:last-child {
+      flex-direction: column !important;
+      gap: 0.8rem !important;
+      text-align: center !important;
+    }
+
+    /* Testimonials Mobile Overhaul */
+    .section.testi-section {
+      padding: clamp(3.5rem, 8vh, 5.5rem) 0 !important;
+    }
+    .testimonials-grid {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 1.25rem !important;
+      width: 100% !important;
+      margin-top: 2rem !important;
+      margin-bottom: 2rem !important;
+    }
+    .testimonials-grid .testi-card,
+    .testimonials-grid .testi-card-1,
+    .testimonials-grid .testi-card-2,
+    .testimonials-grid .testi-card-3 {
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+      transform: none !important;
+      padding: 1.6rem 1.3rem !important;
+      border-radius: 20px !important;
+    }
+    .testi-body {
+      font-size: 0.92rem !important;
+      line-height: 1.75 !important;
+    }
+
+    /* 3D Pack Studio Mobile Overhaul */
+    .studio-3d-box {
+      grid-template-columns: 1fr !important;
+      gap: 1.8rem !important;
+      padding: 1.6rem 1.2rem !important;
+      border-radius: 22px !important;
+      background: #0C0B08 !important;
+    }
+    .studio-3d-box > div:first-child {
+      aspect-ratio: 1/1 !important;
+      min-height: 280px !important;
+      max-height: 380px !important;
+      border-radius: 16px !important;
+    }
+    #home3DStudioViewer {
+      min-height: 280px !important;
+      height: 340px !important;
+      width: 100% !important;
+      touch-action: pan-y !important;
+    }
+    #studioSkuList {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 0.6rem !important;
+    }
+    .studio-sku-btn {
+      padding: 0.75rem 0.85rem !important;
+      font-size: 0.65rem !important;
+    }
+    #studioLightList {
+      gap: 0.4rem !important;
+    }
+    .studio-light-btn {
+      padding: 0.5rem 0.35rem !important;
+      font-size: 0.6rem !important;
+    }
+
+    /* Pricing & Before/After */
+    .pricing-grid { grid-template-columns: 1fr !important; }
+    .cs-before-after { grid-template-columns: 1fr !important; }
+
+    /* Cursor — native touch on mobile */
+    #cursor-dot, #dot { display: none !important; }
+    body { cursor: auto !important; }
+  }
+
+  /* Small phones */
+  @media(max-width:480px) {
+    .h-massive { font-size: clamp(2.1rem, 11vw, 4.5rem) !important; }
+    .h-large { font-size: clamp(1.6rem, 8vw, 3.2rem) !important; }
+    .hero-roles { flex-direction: column !important; gap: 0.5rem !important; align-items: flex-start !important; }
+    .hero-roles span:not(:last-child)::after { display: none !important; }
+    .glass-card.project-card { min-height: 240px !important; height: auto !important; padding: 1.4rem 1.1rem !important; }
+    .metric-card { padding: 1.2rem 1.2rem !important; border-radius: 24px !important; }
+    .testi-card, .testimonials-grid .testi-card { padding: 1.4rem 1.1rem !important; }
+    .price-card { padding: 1.8rem 1.2rem !important; }
+    .role-card { padding: 1.6rem 1.2rem !important; }
+    .footer-fixed .h2, .footer-fixed h2 { font-size: clamp(2rem, 9vw, 3.8rem) !important; }
+    .studio-3d-box {
+      padding: 1.2rem 0.85rem !important;
+      gap: 1.2rem !important;
+    }
+    .studio-3d-box > div:first-child {
+      min-height: 260px !important;
+      max-height: 300px !important;
+    }
+    #home3DStudioViewer {
+      min-height: 260px !important;
+      height: 280px !important;
+    }
+    #studioSkuList {
+      grid-template-columns: 1fr !important;
+      gap: 0.5rem !important;
+    }
+  }
+
+  /* SINGLE HIGH-CONTRAST LIGHT EDITORIAL SPREAD (BREAKS MONOTONE SCROLL) */
+  #statement.editorial-paper-spread {
+    background-color: #F4F1EA !important;
+    color: #0A0906 !important;
+  }
+  #statement.editorial-paper-spread h2,
+  #statement.editorial-paper-spread h4 {
+    color: #0A0906 !important;
+  }
+  #statement.editorial-paper-spread p {
+    color: #322E26 !important;
+  }
+`
+
+export default function Home({ bodyHTML, inlineScript }) {
   return (
     <>
-      <Seo />
       <Head>
+        
+        <meta charSet="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap"
-          rel="stylesheet"
-        />
+        <link href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+        {/* Mobile CSS injected directly — guaranteed fresh on every deploy */}
+        <style dangerouslySetInnerHTML={{ __html: MOBILE_CSS }} />
+        {/* model-viewer loaded conditionally for 3D model renders */}
         <script type="module" src="https://unpkg.com/@google/model-viewer@3.3.0/dist/model-viewer.min.js" />
       </Head>
 
-      <Navbar />
+      {/* CDN scripts — use afterInteractive (beforeInteractive only works in _document for Pages Router) */}
+      <Script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" strategy="afterInteractive" />
+      <Script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" strategy="afterInteractive" />
+      <Script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js" strategy="afterInteractive" />
+      {/* model-viewer loaded globally via pages/_document.js as proper type="module" */}
 
-      <main className="min-h-screen bg-[#0A0906] text-[#F0EDE6] selection:bg-[#D4600A] selection:text-[#0A0906] font-sans">
-        {/* ======================================================= */}
-        {/* SECTION 01 — ROLE-ADAPTIVE HERO (#sx-top)                */}
-        {/* ======================================================= */}
-        <section
-          id="sx-top"
-          className="relative min-h-[92vh] flex flex-col justify-between pt-24 pb-12 px-4 sm:px-8 max-w-7xl mx-auto border-b border-white/15"
-        >
-          {/* Top Metadata Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-6 border-b border-white/10 text-[11px] font-mono tracking-widest uppercase text-[#F0EDE6]/60">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 bg-[#D4600A] inline-block animate-pulse" />
-              <span className="text-[#F0EDE6] font-bold">H. P. SHIVARAJ</span>
-              <span className="text-white/30">|</span>
-              <span>MANAGER – COMMUNICATION DESIGN</span>
-            </div>
-            <div>BENGALURU, IN · B.V.A. GOLD MEDALIST (CAVA)</div>
-          </div>
 
-          {/* Main 2-Column Hero Split */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center py-8 lg:py-12">
-            {/* Left Column (55%): Typographic Control Block */}
-            <div className="lg:col-span-7 space-y-6">
-              {/* Role-Lens Bar */}
-              <RoleLensBar activeRole={selectedRole} onSelectRole={handleRoleSelect} />
 
-              <div>
-                <h1
-                  className="text-4xl sm:text-6xl lg:text-7xl font-light tracking-tight text-[#F0EDE6] leading-[1.05]"
-                  style={{ fontFamily: 'var(--f-display, "Doto", sans-serif)' }}
-                >
-                  {currentLens.headline}
-                </h1>
-                <p className="mt-4 text-base sm:text-xl text-[#F0EDE6]/75 font-light leading-relaxed max-w-2xl">
-                  {currentLens.subhead}
-                </p>
-              </div>
+      {/* Full site body */}
+      <div dangerouslySetInnerHTML={{ __html: bodyHTML }} />
 
-              {/* Verified Scope Strip */}
-              <div className="p-3.5 border border-white/15 bg-white/[0.02] text-xs font-mono text-[#F0EDE6]/80 flex flex-wrap items-center gap-x-4 gap-y-1">
-                <span className="text-[#D4600A] font-bold">SCOPE:</span>
-                <span>15+ Product Families</span>
-                <span className="text-white/30">·</span>
-                <span>85+ Commercial SKUs</span>
-                <span className="text-white/30">·</span>
-                <span>277 Print-Ready Masters</span>
-                <span className="text-white/30">·</span>
-                <span>8 Structural Formats</span>
-              </div>
+      {/* Inline site script — waits for GSAP & Lenis to be available */}
+      <Script
+        id="site-script"
+        strategy="lazyOnload"
+        dangerouslySetInnerHTML={{ __html: `
+          (function waitForLibs() {
+            if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || typeof Lenis === 'undefined') {
+              setTimeout(waitForLibs, 80);
+              return;
+            }
+            ${inlineScript}
+          })();
+        ` }}
+      />
 
-              {/* CTAs */}
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <a
-                  href={currentLens.resumeFile}
-                  download
-                  className="px-6 py-3 bg-[#D4600A] text-[#0A0906] font-mono text-xs font-bold uppercase tracking-wider hover:brightness-110 transition-all shadow-[0_0_24px_rgba(212,96,10,0.4)] cursor-pointer"
-                  style={{ borderRadius: 0 }}
-                >
-                  Download Tailored Resume PDF ↗
-                </a>
+      {/* Maya nav toggle — runs immediately, no GSAP dependency */}
+      <Script
+        id="maya-nav"
+        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{ __html: `
+(function() {
+  function initNav() {
+    var nav       = document.getElementById('mainNav');
+    var mayaBtn   = document.getElementById('mayaToggleBtn');
+    var burgerBtn = document.getElementById('menuToggleBtn');
+    var iframe    = document.getElementById('mayaFrame');
+    if (!nav) return;
 
-                <Link
-                  href={`/deck?role=${selectedRole}`}
-                  className="px-6 py-3 border border-white/20 bg-white/[0.04] text-white font-mono text-xs uppercase tracking-wider hover:bg-white/10 hover:border-white/40 transition-all cursor-pointer"
-                  style={{ borderRadius: 0 }}
-                >
-                  View 24-Slide Portfolio Deck ↗
-                </Link>
+    function closeAll() {
+      nav.classList.remove('chat-open', 'menu-open');
+      if (mayaBtn) mayaBtn.setAttribute('aria-expanded', 'false');
+      if (burgerBtn) burgerBtn.setAttribute('aria-expanded', 'false');
+      document.removeEventListener('pointerdown', outsideClose);
+    }
 
-                <Link
-                  href="/contact"
-                  className="px-5 py-3 border border-white/10 text-white/70 font-mono text-xs uppercase tracking-wider hover:text-white transition-colors"
-                >
-                  Contact Shiv →
-                </Link>
-              </div>
-            </div>
+    function openMaya() {
+      nav.classList.remove('menu-open');
+      if (burgerBtn) burgerBtn.setAttribute('aria-expanded', 'false');
+      nav.classList.add('chat-open');
+      if (mayaBtn) mayaBtn.setAttribute('aria-expanded', 'true');
+      if (iframe && iframe.dataset.src && !iframe.src) {
+        iframe.src = iframe.dataset.src;
+      }
+      setTimeout(function() {
+        document.addEventListener('pointerdown', outsideClose);
+      }, 10);
+    }
 
-            {/* Right Column (45%): Live 3-Pack Visual Showcase */}
-            <div className="lg:col-span-5">
-              <div className="border-2 border-white/20 bg-[#12100C] p-3 sm:p-4 relative">
-                {/* Visual Header */}
-                <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/10 text-[10px] font-mono tracking-wider text-white/60">
-                  <span className="text-[#D4600A] font-bold">
-                    OBJECT 0{activeSlide + 1} // THREE-PACK CYCLE
-                  </span>
-                  <span>TAP TO INSPECT</span>
-                </div>
+    function openMenu() {
+      nav.classList.remove('chat-open');
+      if (mayaBtn) mayaBtn.setAttribute('aria-expanded', 'false');
+      nav.classList.add('menu-open');
+      if (burgerBtn) burgerBtn.setAttribute('aria-expanded', 'true');
+      setTimeout(function() {
+        document.addEventListener('pointerdown', outsideClose);
+      }, 10);
+    }
 
-                {/* Main Showcase Image */}
-                <Link
-                  href={HERO_SHOWCASE_ITEMS[activeSlide].href}
-                  className="block relative aspect-[4/3] bg-black overflow-hidden group cursor-pointer"
-                >
-                  <img
-                    src={HERO_SHOWCASE_ITEMS[activeSlide].image}
-                    alt={HERO_SHOWCASE_ITEMS[activeSlide].title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent flex flex-col justify-end p-4">
-                    <span className="text-[10px] font-mono text-[#D4600A] font-bold tracking-wider uppercase mb-0.5">
-                      {HERO_SHOWCASE_ITEMS[activeSlide].tag}
-                    </span>
-                    <h3 className="text-xl font-bold text-white leading-tight">
-                      {HERO_SHOWCASE_ITEMS[activeSlide].title} ↗
-                    </h3>
-                    <span className="text-[11px] font-mono text-white/60">
-                      {HERO_SHOWCASE_ITEMS[activeSlide].format}
-                    </span>
-                  </div>
-                </Link>
+    function outsideClose(e) {
+      if (!nav.contains(e.target)) closeAll();
+    }
 
-                {/* Showcase Switcher Pills */}
-                <div className="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-white/10">
-                  {HERO_SHOWCASE_ITEMS.map((item, idx) => (
-                    <button
-                      key={item.title}
-                      type="button"
-                      onClick={() => setActiveSlide(idx)}
-                      className={`p-2 text-left text-[10px] font-mono tracking-wider uppercase border transition-all cursor-pointer ${
-                        idx === activeSlide
-                          ? 'border-[#D4600A] bg-[#D4600A]/15 text-white font-bold'
-                          : 'border-white/10 text-white/50 hover:text-white hover:border-white/30'
-                      }`}
-                      style={{ borderRadius: 0 }}
-                    >
-                      <div className="line-clamp-1">{item.title}</div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
+    if (mayaBtn) {
+      mayaBtn.addEventListener('click', function() {
+        nav.classList.contains('chat-open') ? closeAll() : openMaya();
+      });
+    }
 
-          {/* Subhead / Navigation Waypoints */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10 text-[11px] font-mono text-white/60">
-            <span>ORDER IN THE SYSTEM · CHAOS IN THE SKETCHBOOK</span>
-            <div className="flex items-center gap-6">
-              <a href="#work" className="hover:text-[#D4600A] transition-colors">
-                SELECTED STORYBOARDS ↓
-              </a>
-              <a href="#timeline" className="hover:text-[#D4600A] transition-colors">
-                CAREER TIMELINE ↓
-              </a>
-              <a href="#3d-pack-studio" className="hover:text-[#D4600A] transition-colors">
-                3D PACK STUDIO ↓
-              </a>
-            </div>
-          </div>
-        </section>
+    if (burgerBtn) {
+      burgerBtn.addEventListener('click', function() {
+        nav.classList.contains('menu-open') ? closeAll() : openMenu();
+      });
+    }
 
-        {/* ======================================================= */}
-        {/* PROOF TICKER / 4-CELL BRUTALIST COUNTER BAR              */}
-        {/* ======================================================= */}
-        <section className="border-b-2 border-white/20 bg-[#12100C]">
-          <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/15">
-            {PROOF_METRICS.map((metric) => (
-              <div key={metric.label} className="p-6 sm:p-8 flex flex-col justify-between">
-                <div>
-                  <div
-                    className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#D4600A] tracking-tight mb-1"
-                    style={{ fontFamily: 'var(--f-display, "Doto", sans-serif)' }}
-                  >
-                    {metric.num}
-                  </div>
-                  <div className="text-xs font-mono tracking-wider uppercase text-white font-bold">
-                    {metric.label}
-                  </div>
-                </div>
-                <div className="text-[11px] text-white/60 font-sans mt-3 leading-relaxed">
-                  {metric.detail}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
+    // Auto close mobile menu when link is clicked
+    document.querySelectorAll('.mobile-nav-link').forEach(function(link) {
+      link.addEventListener('click', closeAll);
+    });
 
-        {/* ======================================================= */}
-        {/* SECTION 02 — SELECTED STORYBOARDS GRID (#work)           */}
-        {/* ======================================================= */}
-        <section id="work" className="py-20 px-4 sm:px-8 max-w-7xl mx-auto border-b border-white/15">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/10 mb-12">
-            <div>
-              <div className="text-[11px] font-mono tracking-widest uppercase text-[#D4600A] font-bold mb-2">
-                ■ 02 // SELECTED HIGH-CONVICTION STORYBOARDS
-              </div>
-              <h2
-                className="text-3xl sm:text-5xl font-light tracking-tight text-[#F0EDE6]"
-                style={{ fontFamily: 'var(--f-display, "Doto", sans-serif)' }}
-              >
-                Tailored for {currentLens.label}.
-              </h2>
-            </div>
-            <p className="text-xs sm:text-sm text-[#F0EDE6]/70 max-w-md font-sans leading-relaxed">
-              Ordered dynamically based on your chosen Role Lens. Each card links directly to deep-dive dielines, rejection boards, and verified production proof.
-            </p>
-          </div>
+    // Contact anchor link smooth scroll to footer CTA section
+    document.querySelectorAll('a[href="#contact"]').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        closeAll();
+        var targetY = document.body.scrollHeight;
+        if (window.lenis && typeof window.lenis.scrollTo === 'function') {
+          window.lenis.scrollTo(targetY, { duration: 1.2 });
+        } else {
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+        }
+      });
+    });
 
-          {/* Dynamic 5-Card Editorial Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-            {orderedStoryboards.map((sb, idx) => {
-              // Asymmetric grid layout: first card is large billboard, subsequent cards form editorial rhythm
-              const isLarge = idx === 0 || idx === 3;
-              const colSpan = isLarge ? 'md:col-span-7' : 'md:col-span-5';
+    window.toggleMayaChat = function() {
+      nav.classList.contains('chat-open') ? closeAll() : openMaya();
+    };
+  }
 
-              return (
-                <div
-                  key={sb.id}
-                  className={`${colSpan} border-2 border-white/15 bg-[#12100C] p-6 sm:p-8 flex flex-col justify-between group hover:border-[#D4600A] transition-all duration-300`}
-                >
-                  <div>
-                    {/* Card Meta Header */}
-                    <div className="flex items-center justify-between pb-3 border-b border-white/10 text-[10px] font-mono text-white/60 mb-4">
-                      <span className="text-[#D4600A] font-bold">
-                        STORYBOARD 0{idx + 1}
-                      </span>
-                      <span>{sb.timeframe}</span>
-                    </div>
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initNav);
+  } else {
+    initNav();
+  }
+})();
+        ` }}
+      />
 
-                    {/* Role Tags */}
-                    <div className="flex flex-wrap gap-1.5 mb-4">
-                      {sb.roleTags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-2 py-0.5 border border-white/10 bg-white/[0.03] text-[9px] font-mono tracking-wider text-white/70"
-                          style={{ borderRadius: 0 }}
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+      {/* 3D Pack Studio Interaction Script — immediate afterInteractive execution */}
+      <Script
+        id="studio-3d-init"
+        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{ __html: `
+(function() {
+  function init3DStudio() {
+    var viewer = document.getElementById('home3DStudioViewer');
+    var skuButtons = document.querySelectorAll('.studio-sku-btn');
+    var lightButtons = document.querySelectorAll('.studio-light-btn');
+    if (!viewer || !skuButtons.length) return;
 
-                    {/* 4:3 Finished Work Visual */}
-                    <Link href={sb.route} className="block relative aspect-[4/3] bg-black overflow-hidden mb-5 border border-white/10">
-                      <img
-                        src={sb.heroImage || sb.heroPoster}
-                        alt={sb.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        loading="lazy"
-                      />
-                      <div className="absolute top-2 right-2 px-2 py-1 bg-black/80 text-[10px] font-mono text-[#D4600A] font-bold border border-white/10">
-                        FINISHED WORK FIRST
-                      </div>
-                    </Link>
+    skuButtons.forEach(function(btn) {
+      btn.onclick = function() {
+        skuButtons.forEach(function(b) {
+          b.classList.remove('active');
+          b.style.border = 'none';
+          b.style.background = 'rgba(255,255,255,0.035)';
+          b.style.color = 'var(--text-muted)';
+          b.style.boxShadow = '0 2px 10px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.06)';
+          var check = b.querySelector('span:last-child');
+          if (check) check.style.display = 'none';
+        });
+        btn.classList.add('active');
+        btn.style.border = 'none';
+        btn.style.background = 'linear-gradient(135deg, rgba(212,96,10,0.28) 0%, rgba(212,96,10,0.1) 100%)';
+        btn.style.color = '#FFF';
+        btn.style.boxShadow = '0 0 28px 2px rgba(212,96,10,0.45), 0 0 10px rgba(212,96,10,0.2), inset 0 1px 0 rgba(255,255,255,0.2)';
+        var check = btn.querySelector('span:last-child');
+        if (check) check.style.display = 'inline';
 
-                    {/* Title & Headline */}
-                    <h3
-                      className="text-xl sm:text-2xl font-bold text-white mb-2 leading-tight group-hover:text-[#D4600A] transition-colors"
-                      style={{ fontFamily: 'var(--f-display, "Doto", sans-serif)' }}
-                    >
-                      <Link href={sb.route}>{sb.title} ↗</Link>
-                    </h3>
+        var src = btn.getAttribute('data-src');
+        if (src) {
+          viewer.src = src;
+          viewer.setAttribute('src', src);
+        }
+      };
+    });
 
-                    <p className="text-xs sm:text-sm text-white/75 font-sans leading-relaxed mb-4">
-                      {sb.headline}
-                    </p>
-                  </div>
+    lightButtons.forEach(function(btn) {
+      btn.onclick = function() {
+        lightButtons.forEach(function(b) {
+          b.classList.remove('active');
+          b.style.border = 'none';
+          b.style.background = 'rgba(255,255,255,0.035)';
+          b.style.color = 'var(--text-muted)';
+          b.style.boxShadow = '0 2px 8px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.06)';
+        });
+        btn.classList.add('active');
+        btn.style.border = 'none';
+        btn.style.background = 'radial-gradient(circle at 50% 50%, rgba(212,96,10,0.38) 0%, rgba(212,96,10,0.15) 100%)';
+        btn.style.color = '#FFF';
+        btn.style.boxShadow = '0 0 22px 2px rgba(212,96,10,0.5), inset 0 1px 0 rgba(255,255,255,0.25)';
 
-                  {/* Concrete Outcome Footer */}
-                  <div className="border-t border-white/10 pt-4 mt-2">
-                    <div className="text-[10px] font-mono uppercase tracking-widest text-[#D4600A] font-bold mb-1">
-                      VERIFIED CONCRETE IMPACT
-                    </div>
-                    <div className="text-xs text-white/90 font-medium font-sans">
-                      {sb.concreteOutcome}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
+        var mode = btn.getAttribute('data-light');
+        if (mode === 'neutral') {
+          viewer.setAttribute('environment-image', 'neutral');
+          viewer.setAttribute('exposure', '1.0');
+          viewer.setAttribute('shadow-intensity', '1.0');
+          viewer.setAttribute('shadow-softness', '0.5');
+        } else if (mode === 'sun' || mode === 'legacy') {
+          viewer.setAttribute('environment-image', 'neutral');
+          viewer.setAttribute('exposure', '1.6');
+          viewer.setAttribute('shadow-intensity', '1.8');
+          viewer.setAttribute('shadow-softness', '0.2');
+        } else {
+          viewer.removeAttribute('environment-image');
+          viewer.setAttribute('exposure', '0.9');
+          viewer.setAttribute('shadow-intensity', '0.3');
+          viewer.setAttribute('shadow-softness', '1.0');
+        }
+      };
+    });
+  }
 
-        {/* ======================================================= */}
-        {/* SECTION 03 — INTERACTIVE CAREER TIMELINE (#timeline)     */}
-        {/* ======================================================= */}
-        <VisualTimeline />
-
-        {/* ======================================================= */}
-        {/* SECTION 04 — INTERACTIVE 3D PACK STUDIO (#3d-pack-studio)*/}
-        {/* ======================================================= */}
-        <Interactive3DStudio />
-
-        {/* ======================================================= */}
-        {/* SECTION 05 — ABOUT, CREDENTIALS & SCHEDULE TRANSPARENCY   */}
-        {/* ======================================================= */}
-        <section id="about" className="py-20 px-4 sm:px-8 max-w-7xl mx-auto border-t border-white/15">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left: Fine Art Pedigree & Credentials */}
-            <div className="lg:col-span-6 space-y-6">
-              <div className="text-[11px] font-mono tracking-widest uppercase text-[#D4600A] font-bold">
-                ■ 05 // PEDIGREE &amp; EMPLOYMENT PROGRESSION
-              </div>
-
-              <h2
-                className="text-3xl sm:text-5xl font-light tracking-tight text-[#F0EDE6]"
-                style={{ fontFamily: 'var(--f-display, "Doto", sans-serif)' }}
-              >
-                Commercial Speed, Grounded in Classical Observation.
-              </h2>
-
-              <p className="text-sm sm:text-base text-white/80 leading-relaxed font-sans">
-                Graduated as <strong>University Gold Medalist &amp; First Rank Topper</strong> in <strong>Bachelor of Visual Arts (B.V.A.), Applied Art</strong> from Chamarajendra Academy of Visual Arts (CAVA), University of Mysore (2019–2023).
-              </p>
-
-              {/* Exact Employment History */}
-              <div className="border-2 border-white/15 bg-[#12100C] p-6 space-y-4">
-                <div className="text-xs font-mono uppercase tracking-wider text-[#D4600A] font-bold pb-2 border-b border-white/10">
-                  CONFIRMED CORPORATE EMPLOYMENT
-                </div>
-
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-bold text-white">Manager – Communication Design</span>
-                    <span className="text-xs font-mono text-[#D4600A]">Dec 2024 – Present</span>
-                  </div>
-                  <div className="text-xs text-white/60">Jus'Amazin Foods &amp; Beverages, Bengaluru</div>
-                </div>
-
-                <div className="pt-2 border-t border-white/10">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-bold text-white">Visual Communicator / Packaging Designer</span>
-                    <span className="text-xs font-mono text-white/50">Aug 2023 – Nov 2024</span>
-                  </div>
-                  <div className="text-xs text-white/60">Jus'Amazin Foods &amp; Beverages, Bengaluru</div>
-                </div>
-
-                <div className="pt-2 border-t border-white/10">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-bold text-white">Graphic Designer (Remote Contract)</span>
-                    <span className="text-xs font-mono text-white/50">Nov 2022 – Nov 2023</span>
-                  </div>
-                  <div className="text-xs text-white/60">Refresh Kid LLC, US Remote</div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right: Mandatory Schedule Transparency Tags */}
-            <div id="svarnart" className="lg:col-span-6 space-y-6">
-              <div className="text-[11px] font-mono tracking-widest uppercase text-[#D4600A] font-bold">
-                ■ SCHEDULE TRANSPARENCY // ZERO MOONLIGHTING AMBIGUITY
-              </div>
-
-              <div className="border-2 border-[#D4600A] bg-[#12100C] p-6 space-y-6">
-                <div>
-                  <div className="inline-block px-2 py-0.5 bg-[#D4600A] text-[#0A0906] text-[10px] font-mono font-bold uppercase mb-2">
-                    SUNDAYS &amp; HOLIDAYS ONLY
-                  </div>
-                  <h3 className="text-lg font-bold text-white">SIVNCO Studio (2025 – Present)</h3>
-                  <p className="text-xs text-white/70 mt-1 leading-relaxed font-sans">
-                    {PROFILE.scheduleTags.studio}
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-white/10">
-                  <div className="inline-block px-2 py-0.5 bg-[#D4600A] text-[#0A0906] text-[10px] font-mono font-bold uppercase mb-2">
-                    SUNDAYS &amp; POST-6 PM EVENINGS
-                  </div>
-                  <h3 className="text-lg font-bold text-white">SVARNART Academy (Jan 2026 – Present)</h3>
-                  <p className="text-xs text-white/70 mt-1 leading-relaxed font-sans">
-                    {PROFILE.scheduleTags.svarnart}
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-white/10">
-                  <div className="inline-block px-2 py-0.5 bg-white/10 text-white text-[10px] font-mono font-bold uppercase mb-2">
-                    PAST PART-TIME PARTNERSHIP
-                  </div>
-                  <h3 className="text-lg font-bold text-white">Openhouse Technologies (Apr 2025 – Apr 2026)</h3>
-                  <p className="text-xs text-white/70 mt-1 leading-relaxed font-sans">
-                    {PROFILE.scheduleTags.openhouse}
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-4 border border-white/15 bg-white/[0.02] text-xs font-mono text-white/70 flex items-center justify-between">
-                <span>Direct Inquiries: {PROFILE.email}</span>
-                <span className="text-[#D4600A] font-bold">Bangalore, India</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ======================================================= */}
-        {/* SECTION 06 — CONTACT & INQUIRY FORM                      */}
-        {/* ======================================================= */}
-        <section id="contact" className="py-20 px-4 sm:px-8 max-w-7xl mx-auto border-t border-white/15">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-5 space-y-4">
-              <div className="text-[11px] font-mono tracking-widest uppercase text-[#D4600A] font-bold">
-                ■ 06 // DIRECT COORDINATES
-              </div>
-              <h2
-                className="text-3xl sm:text-5xl font-light tracking-tight text-[#F0EDE6]"
-                style={{ fontFamily: 'var(--f-display, "Doto", sans-serif)' }}
-              >
-                Let’s talk about the work.
-              </h2>
-              <p className="text-sm text-white/75 font-sans leading-relaxed">
-                Currently open for <strong>Brand &amp; Packaging Design Lead</strong> and <strong>Art Director</strong> opportunities in Bengaluru, remote, or selective advisory engagements.
-              </p>
-              <div className="pt-4 space-y-2 text-xs font-mono">
-                <div>
-                  <span className="text-white/50">EMAIL: </span>
-                  <a href={`mailto:${PROFILE.email}`} className="text-[#D4600A] hover:underline font-bold">
-                    {PROFILE.email}
-                  </a>
-                </div>
-                <div>
-                  <span className="text-white/50">PHONE: </span>
-                  <a href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`} className="text-white/80 hover:text-white">
-                    {PROFILE.phone}
-                  </a>
-                </div>
-                <div>
-                  <span className="text-white/50">LINKEDIN: </span>
-                  <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-white underline">
-                    linkedin.com/in/shivaraj-designer
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 border-2 border-white/15 bg-[#12100C] p-6 sm:p-8">
-              <form
-                name="contact"
-                method="POST"
-                action="/"
-                data-netlify="true"
-                data-netlify-honeypot="bot-field"
-                className="space-y-4"
-              >
-                <input type="hidden" name="form-name" value="contact" />
-                <p className="hidden">
-                  <label>
-                    Don’t fill this out if you're human: <input name="bot-field" />
-                  </label>
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-[11px] font-mono tracking-wider uppercase text-white/70 mb-1">
-                      Your Name *
-                    </label>
-                    <input
-                      type="text"
-                      name="name"
-                      required
-                      placeholder="Jane Doe"
-                      className="w-full bg-[#0A0906] border border-white/20 p-3 text-sm text-white focus:border-[#D4600A] focus:outline-none"
-                      style={{ borderRadius: 0 }}
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-[11px] font-mono tracking-wider uppercase text-white/70 mb-1">
-                      Your Email *
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      required
-                      placeholder="jane@company.com"
-                      className="w-full bg-[#0A0906] border border-white/20 p-3 text-sm text-white focus:border-[#D4600A] focus:outline-none"
-                      style={{ borderRadius: 0 }}
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-[11px] font-mono tracking-wider uppercase text-white/70 mb-1">
-                    Role or Brief Scope
-                  </label>
-                  <input
-                    type="text"
-                    name="scope"
-                    placeholder="e.g. Art Director Role / Packaging Redesign"
-                    className="w-full bg-[#0A0906] border border-white/20 p-3 text-sm text-white focus:border-[#D4600A] focus:outline-none"
-                    style={{ borderRadius: 0 }}
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-[11px] font-mono tracking-wider uppercase text-white/70 mb-1">
-                    Message *
-                  </label>
-                  <textarea
-                    name="message"
-                    rows={4}
-                    required
-                    placeholder="Tell me about the challenge or role..."
-                    className="w-full bg-[#0A0906] border border-white/20 p-3 text-sm text-white focus:border-[#D4600A] focus:outline-none resize-none"
-                    style={{ borderRadius: 0 }}
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full py-3.5 bg-[#D4600A] text-[#0A0906] font-mono text-xs font-bold uppercase tracking-wider hover:brightness-110 transition-all cursor-pointer"
-                  style={{ borderRadius: 0 }}
-                >
-                  Send Inquiry ↗
-                </button>
-              </form>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <Footer />
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init3DStudio);
+  } else {
+    init3DStudio();
+  }
+  setTimeout(init3DStudio, 150);
+  setTimeout(init3DStudio, 600);
+})();
+        ` }}
+      />
     </>
-  );
+  )
+}
+
+export async function getStaticProps() {
+  const htmlPath = path.join(process.cwd(), 'index.html')
+  const raw = fs.readFileSync(htmlPath, 'utf8')
+
+  // Extract everything inside <body>...</body>
+  const bodyMatch = raw.match(/<body[^>]*>([\s\S]*)<\/body>/i)
+  const fullBody = bodyMatch ? bodyMatch[1] : ''
+
+  // Separate the inline <script> block at the end from the HTML
+  const lastScriptMatch = fullBody.match(/([\s\S]*)<script>([\s\S]*)<\/script>\s*$/)
+
+  let bodyHTML = fullBody
+  let inlineScript = ''
+
+  if (lastScriptMatch) {
+    bodyHTML = lastScriptMatch[1]
+    inlineScript = lastScriptMatch[2]
+  }
+
+  // Strip data-netlify attributes — Next.js plugin v5 cannot assemble prerendered
+  // content with these. Form submission is handled via fetch instead (see below).
+  bodyHTML = bodyHTML
+    .replace(/\s*data-netlify="true"/g, '')
+    .replace(/\s*data-netlify-honeypot="[^"]*"/g, '')
+    .replace(/<input[^>]*name="form-name"[^>]*>/g, '')
+
+  // Extract the <style> block from <head> and inject it into body
+  // Use greedy match to capture the FULL style block (not just the first </style> hit)
+  const styleMatch = raw.match(/<style>([\s\S]+)<\/style>/i)
+  const inlineCSS = styleMatch ? `<style>${styleMatch[1]}</style>` : ''
+
+  // Append fetch-based Netlify Forms submission (Next.js plugin v5 migration)
+  const formFetchScript = `
+// Netlify Forms via fetch (Next.js plugin v5 migration)
+(function() {
+  var form = document.getElementById('contactForm');
+  if (!form) return;
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var data = new FormData(form);
+    data.append('form-name', 'contact');
+    fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(data).toString()
+    }).then(function(response) {
+      if (!response.ok) throw new Error("Message could not be sent");
+      var status = document.getElementById('formStatus');
+      if (status) {
+        status.textContent = "Thank you! Your message has been sent.";
+        status.style.color = "var(--acid, #D8FC71)";
+        status.style.display = 'block';
+      }
+      form.reset();
+    }).catch(function(err) {
+      var status = document.getElementById('formStatus');
+      if (status) {
+        status.textContent = 'Message could not be sent. Please email sivnco.in@gmail.com';
+        status.style.color = '#ef4444';
+        status.style.display = 'block';
+      }
+      console.error('Form error:', err);
+    });
+  });
+})();
+`
+
+  // On mobile: kill ONLY the horizontal scroll pin, then force all animated
+  // elements to their visible end-state so nothing stays blank.
+  const mobileScrollFix = `
+(function() {
+  function applyMobileFixes() {
+    if (window.innerWidth > 1024) return;
+
+    // Kill only the horizontal-scroll pin on tablets/mobile
+    if (typeof ScrollTrigger !== 'undefined') {
+      ScrollTrigger.getAll().forEach(function(st) {
+        var el = st.trigger;
+        if (el && (el.id === 'horizontal-sec' || el.classList.contains('h-container'))) {
+          st.kill();
+        }
+      });
+    }
+
+    // Immediately reveal all scroll-animated elements so they are never blank
+    document.querySelectorAll('.gs-fade, .gs-reveal, .reveal-text, .metric-card, .testi-card, .price-card, .tl-item, .chip, .cs-deck-card, .editorial-project-card, .vc-rejection-deck-card, .glass-card').forEach(function(el) {
+      el.style.cssText += ';opacity:1!important;transform:none!important;filter:none!important;';
+    });
+  }
+
+  applyMobileFixes();
+  window.addEventListener('resize', applyMobileFixes, { passive: true });
+  window.addEventListener('orientationchange', applyMobileFixes, { passive: true });
+})();
+`
+
+
+
+  return {
+    props: {
+      bodyHTML: inlineCSS + bodyHTML,
+      inlineScript: inlineScript + formFetchScript + mobileScrollFix,
+    },
+  }
 }
