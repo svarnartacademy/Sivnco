@@ -96,7 +96,7 @@ const TIMELINE = [
   {
     date: '2026 — Present',
     title: 'Custom AI Assistant Integration',
-    org: 'Jus Amazin · Svarnart · Sivnco',
+    org: 'Jus\'Amazin · Svarnart · Sivnco',
     desc: 'Built custom AI studio assistants (including the Maya AI assistant on this portfolio) that answer design questions, pull factual context from verified archives, and automate administrative briefing overhead so craft remains front and center.'
   },
   {
@@ -108,7 +108,7 @@ const TIMELINE = [
   {
     date: '2023 — Present',
     title: 'Office Adaptations & Prepress Concepting',
-    org: 'Jus Amazin (Full-time)',
+    org: 'Jus\'Amazin (Full-time)',
     desc: 'Used AI for conceptual storyboarding, video motion drafting, and early packaging moodboards. Exploring 20+ visual directions in hours allowed cross-functional alignment before opening Adobe Illustrator for high-precision vectorization.'
   },
   {

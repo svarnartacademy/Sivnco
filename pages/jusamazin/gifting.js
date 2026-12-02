@@ -1,335 +1,295 @@
-import Head from 'next/head'
-import Link from 'next/link'
-import Script from 'next/script'
-import Navbar from '../../components/Navbar'
-import Footer from '../../components/Footer'
+import React from 'react';
+import Head from 'next/head';
+import Link from 'next/link';
+import StoryboardShell from '../../components/storyboard/StoryboardShell';
+import { STORYBOARDS } from '../../lib/portfolioData';
 
-const PILLARS = [
+const GIFTING_WORLDS = [
   {
-    num: "01",
-    h: "Designing the Gift as a Whole",
-    t: "PRODUCT_&_PACKAGING_INTEGRATION",
-    b: "The gifting work brought together products, presentation and packaging across several formats. I developed red and blue ethnic directions, a deep-purple contemporary direction, and yellow E-flute packaging, working across jar combinations, trays, sleeves and supporting components."
+    name: 'Purple Contemporary Tray',
+    mood: 'Modern Luxury',
+    tag: 'Sliding Rigid Drawer Box',
+    desc: 'Deep royal purple with recessed cavity inserts and gold hot-stamping for executive gifting.',
+    img: '/images/jusamazin/gifting/purple_contemporary_tray.png'
   },
   {
-    num: "02",
-    h: "From Graphic Surface to Physical Experience",
-    t: "STRUCTURAL_DEVELOPMENT",
-    b: "The scope included slipcases, E-flute boxes and sliding rigid trays. Working across these structures required the graphics to respond to the shape of the package, the arrangement of its contents and the way it would be presented."
+    name: 'Red Ethnic Heritage Tray',
+    mood: 'Artisanal Festive',
+    tag: 'Crimson & Gold Foil Rigid Hamper',
+    desc: 'Intricate Indian mandala geometry paired with modern sans-serif typography for Diwali & wedding hampers.',
+    img: '/images/jusamazin/gifting/red_ethnic_tray.png'
   },
   {
-    num: "03",
-    h: "Directing the Product Image",
-    t: "3D_VISUALISATION",
-    b: "I also created composite 3D presentations for gifting combinations. The work involved composing boxes, jars and pouches together, and adapting those compositions into separate product assets where required."
+    name: 'Yellow Funky E-Flute Box',
+    mood: 'Youthful & Dynamic',
+    tag: 'Tuck-Top Corrugated Box',
+    desc: 'High-strength corrugated construction engineered to ship nut butter trial jars safely via e-commerce.',
+    img: '/images/jusamazin/gifting/yellow_funky_box.png'
   },
   {
-    num: "04",
-    h: "What the Project Demonstrates",
-    t: "ART_DIRECTION_SYSTEM",
-    b: "Art direction across connected physical and visual elements: packaging graphics, structural formats, product arrangement and rendered presentation. Concept development, dielines, and production coordination."
+    name: 'Windowed Pouch Carton',
+    mood: 'Retail Discovery',
+    tag: 'Die-Cut Product Aperture',
+    desc: 'Laser-cut viewing window revealing clean ingredient pouches directly on retail shelves.',
+    img: '/images/jusamazin/gifting/windowed_pouch_box.png'
   }
-]
-
-const METRICS = [
-  { n: "4 Directions", l: "Red & Blue Ethnic, Royal Purple & Yellow E-Flute" },
-  { n: "3 Structures", l: "Sliding Rigid Trays, Slipcases & E-Flute Boxes" },
-  { n: "3D Models", l: "Composite Blender Visualizations & Form Studies" },
-  { n: "Production", l: "Dieline Prepress & Factory Color Approvals" }
-]
-
-const GALLERY = [
-  {
-    id: "purple_tray",
-    title: "Contemporary Sliding Tray (Royal Purple)",
-    desc: "3D presentation of the contemporary Royal Purple sliding gift tray featuring recessed jar compartments and gold foil accents.",
-    src: "/images/jusamazin/gifting/purple_contemporary_tray.png"
-  },
-  {
-    id: "red_ethnic_tray",
-    title: "Ethnic Heritage Tray (Crimson & Gold)",
-    desc: "Festive collection tray celebrating Indian traditional craftsmanship through gold mandala line-art balanced with clean typographic structure.",
-    src: "/images/jusamazin/gifting/red_ethnic_tray.png"
-  },
-  {
-    id: "yellow_box",
-    title: "Modern Contemporary Box (Amber Yellow)",
-    desc: "High-contrast E-flute gift box engineered for modern celebratory hampers and corporate gifting.",
-    src: "/images/jusamazin/gifting/yellow_funky_box.png"
-  },
-  {
-    id: "red_mini",
-    title: "Miniature Festive Hamper Box",
-    desc: "Compact dual-jar rigid gift box engineered for lightweight logistics and high-volume corporate presentation.",
-    src: "/images/jusamazin/gifting/red_mini_box.png"
-  },
-  {
-    id: "windowed_box",
-    title: "Windowed Pouch Gift Presentation",
-    desc: "Structural carton with precision die-cut aperture displaying assorted snack pouches (Salted Almonds, Cashews, Seed Mixes).",
-    src: "/images/jusamazin/gifting/windowed_pouch_box.png"
-  },
-  {
-    id: "final_all",
-    title: "Complete 2024–2025 Gifting Ecosystem",
-    desc: "The full architectural portfolio spanning rigid boxes, slider trays, artisanal chocolates, and pouch presentation units.",
-    src: "/images/jusamazin/gifting/final_all_gifting.png"
-  }
-]
-
-const PRODUCTION_CRITERIA = [
-  {
-    n: "Rigid Board Fold Tolerances",
-    r: "Structural Engineering",
-    q: "Calibrated fold allowances and corner relief for heavy GSM rigid boxes and sliding trays, ensuring smooth drawer action without jamming."
-  },
-  {
-    n: "Spot Gold Foil Density",
-    r: "Prepress Finishing",
-    q: "Gold foil detailing was calibrated to catch ambient festival lighting without appearing ostentatious, preserving clean-label brand cues."
-  },
-  {
-    n: "Modular Inner Cavities",
-    r: "Packaging Operations",
-    q: "Engineered die-cut inner trays to snugly hold diverse combinations of jars and snacking pouches across corporate and festive runs."
-  },
-  {
-    n: "Soft-Touch Substrate",
-    r: "Material Precision",
-    q: "Balanced deep jewel tones (crimson, royal purple, warm amber) with matte soft-touch lamination to prevent fingerprint marks in unboxing."
-  }
-]
-
-const NAV = [
-  { l: 'Lil\'Stars (Kids)', h: '/jusamazin/lilstars' },
-  { l: 'Mom2B (Maternal)', h: '/jusamazin/mom2b' },
-  { l: 'Retail POS & Spatial', h: '/jusamazin/retail-pos' },
-  { l: 'Snacks & Canisters', h: '/jusamazin/snacks' },
-  { l: 'Core Packaging', h: '/jusamazin/core-packaging' },
-  { l: 'Superfoods', h: '/jusamazin/superfoods' },
-  { l: 'Bars', h: '/jusamazin/bars' },
-]
-
-const CSS = `
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --gf-bg:#0A0906;--gf-white:#F0EDE6;--gf-gold:#D4AF37;--gf-gold-dark:#AA820A;
-  --gf-muted:rgba(240,237,230,0.65);--gf-border:rgba(240,237,230,0.1);
-  --D:'Doto',sans-serif;--S:'Urbanist',sans-serif;--M:'Urbanist',sans-serif;
-}
-html{scroll-behavior:smooth;overflow-x:clip!important;max-width:100vw!important}
-body{background:var(--gf-bg);color:var(--gf-white);font-family:var(--S);overflow-x:clip!important;max-width:100vw!important}
-a{color:inherit;text-decoration:none}
-
-.gf-hero{min-height:100vh;display:flex;align-items:flex-end;position:relative;overflow:hidden;border-bottom:1px solid var(--gf-border)}
-.gf-hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,rgba(212,175,55,0.18),transparent 60%),radial-gradient(ellipse at 20% 80%,rgba(170,130,10,0.12),transparent 50%),var(--gf-bg);animation:gfPulse 12s ease-in-out infinite}
-@keyframes gfPulse{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.02)}}
-.gf-hero-inner{position:relative;z-index:2;padding:0 5vw 6rem;width:100%}
-.gf-hero h1{font-family:var(--D);font-weight:900;font-size:clamp(4rem,11vw,11.5rem);line-height:0.95;letter-spacing:-0.03em}
-.gf-hero h1 span{color:var(--gf-gold)}
-.gf-hero h1 em{font-style:normal;color:var(--gf-muted);font-family:var(--S);font-weight:300;display:block;font-size:.32em;margin-top:1.5rem;line-height:1.6;max-width:680px}
-
-.gf-s{padding:7rem 0;border-bottom:1px solid var(--gf-border)}
-.gf-c{max-width:1280px;margin:0 auto;padding:0 5vw}
-.gf-label{font-family:var(--M);font-size:.65rem;letter-spacing:.25em;color:var(--gf-gold);margin-bottom:1.5rem;text-transform:uppercase}
-.gf-title{font-family:var(--D);font-weight:900;font-size:clamp(2.5rem,5.5vw,5.5rem);line-height:1.05;margin-bottom:2rem}
-.gf-title em{font-style:normal;color:var(--gf-muted);font-family:var(--S);font-weight:300}
-.gf-body{font-size:1.1rem;line-height:1.9;color:var(--gf-muted);max-width:720px}
-
-.gf-pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:4rem}
-.gf-pill-card{background:rgba(240,237,230,0.025);border:1px solid var(--gf-border);border-radius:28px;padding:3rem;position:relative;overflow:hidden;transition:border-color .3s}
-.gf-pill-card:hover{border-color:rgba(212,175,55,0.4)}
-.gf-pill-num{font-family:var(--D);font-weight:900;font-size:3rem;color:rgba(212,175,55,0.25);margin-bottom:1rem}
-.gf-pill-tag{font-family:var(--M);font-size:.55rem;letter-spacing:.2em;color:var(--gf-gold);margin-bottom:.8rem}
-.gf-pill-card h3{font-family:var(--D);font-weight:900;font-size:1.6rem;margin-bottom:1rem;color:var(--gf-white)}
-.gf-pill-card p{font-size:1rem;line-height:1.8;color:var(--gf-muted)}
-
-.gf-metrics-strip{display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:3rem}
-.gf-metric-card{flex:1 1 calc(25% - 1.5rem);min-width:200px;background:rgba(240,237,230,0.02);border:1px solid var(--gf-border);border-radius:20px;padding:2rem;text-align:center}
-.gf-metric-n{font-family:var(--D);font-weight:900;font-size:clamp(2rem,3.8vw,3.2rem);color:var(--gf-gold);line-height:1}
-.gf-metric-l{font-family:var(--M);font-size:.52rem;letter-spacing:.16em;color:var(--gf-muted);margin-top:.8rem;line-height:1.6}
-
-.gf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2.2rem;margin-top:4rem}
-.gf-item{background:rgba(240,237,230,0.02);border:1px solid var(--gf-border);border-radius:32px;overflow:hidden;transition:border-color .3s,transform .3s}
-.gf-item:hover{border-color:rgba(212,175,55,0.4);transform:scale(1.015)}
-.gf-img-wrap{aspect-ratio:4/3;position:relative;overflow:hidden;background:#050505}
-.gf-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(0.16,1,0.3,1)}
-.gf-item:hover .gf-img-wrap img{transform:scale(1.05)}
-.gf-info{padding:2rem 2.2rem;display:flex;flex-direction:column;gap:.6rem}
-.gf-item-title{font-family:var(--D);font-weight:900;font-size:1.4rem}
-.gf-item-desc{font-size:.92rem;line-height:1.75;color:var(--gf-muted)}
-
-.gf-soul{background:#050505;padding:9rem 5vw;text-align:center;border-radius:36px;margin:6rem 0;position:relative;overflow:hidden;border:1px solid var(--gf-border)}
-.gf-soul::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(212,175,55,0.1),transparent 65%)}
-.gf-soul-inner{max-width:880px;margin:0 auto;position:relative;z-index:2}
-.gf-soul-q{font-family:var(--S);font-size:clamp(1.2rem,2.2vw,1.65rem);line-height:2;color:rgba(240,237,230,0.8);font-style:italic;font-weight:300}
-.gf-soul-q strong{color:var(--gf-white);font-weight:500}
-
-.gf-fb-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.8rem;margin-top:4rem}
-.gf-fb-card{background:rgba(240,237,230,0.025);border:1px solid var(--gf-border);border-radius:28px;padding:2.5rem;display:flex;flex-direction:column;gap:1.5rem}
-.gf-fb-q{font-size:1.02rem;line-height:1.85;color:var(--gf-muted);font-style:italic;flex:1}
-.gf-fb-n{font-family:var(--D);font-weight:900;font-size:1.15rem}
-.gf-fb-r{font-family:var(--M);font-size:.52rem;letter-spacing:.18em;color:var(--gf-gold);margin-top:.2rem}
-
-.gf-footer{padding:5rem 0 3rem;border-top:1px solid var(--gf-border)}
-.gf-footer-links{display:flex;flex-wrap:wrap;gap:2rem;margin:2rem 0 3.5rem}
-.gf-footer-link{font-family:var(--D);font-weight:900;font-size:clamp(1.2rem,2.5vw,2rem);color:var(--gf-muted);transition:color .3s}
-.gf-footer-link:hover{color:var(--gf-gold)}
-
-.gfv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
-.gfv.vis{opacity:1;transform:translateY(0)}
-
-@media(max-width:900px){
-  .gf-pillars,.gf-grid,.gf-fb-grid{grid-template-columns:1fr}
-  .gf-metric-card{flex:1 1 calc(50% - 1.4rem)}
-  .gf-hero h1{font-size:clamp(3.2rem,11vw,6rem)}
-}
-`
+];
 
 export default function GiftingPage() {
+  const sb = STORYBOARDS.giftingSnacks;
+
   return (
-    <>
-      <Head>
-        
-        
-        
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
-        <style dangerouslySetInnerHTML={{ __html: CSS }} />
-      </Head>
-      <Script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js" strategy="afterInteractive" />
-      <Navbar backLink="/work" backLabel="← Work Directory" />
-
-      <div className="gf-hero">
-        <div className="gf-hero-bg" />
-        <div className="gf-hero-inner">
-          <div className="br-label acid mb-3">■ 03 // FESTIVE GIFTING &middot; A FAMILY OF CELEBRATIONS</div>
-          <h1>
-            Festive<br /><span>Gifting</span>
-            <em>
-              Coordinated gifting directions spanning pattern, colour, packaging formats and product presentation across red, blue, contemporary purple, and yellow E-flute structures.
-            </em>
-          </h1>
-        </div>
-      </div>
-
-      <section className="gf-s">
-        <div className="gf-c">
-          <div className="gf-label gfv">Strategic Intent</div>
-          <div className="gf-title gfv">
-            Designing the Gift<br /><em>as a Whole.</em>
-          </div>
-          <p className="gf-body gfv">
-            The gifting work brought together products, presentation and packaging across several formats. I developed red and blue ethnic directions, a deep-purple contemporary direction, and yellow E-flute packaging, working across jar combinations, trays, sleeves and supporting components.
-          </p>
-
-          <div className="gf-pillars">
-            {PILLARS.map((p) => (
-              <div key={p.num} className="gf-pill-card gfv">
-                <div className="gf-pill-num">{p.num}</div>
-                <div className="gf-pill-tag">{p.t}</div>
-                <h3>{p.h}</h3>
-                <p>{p.b}</p>
-              </div>
-            ))}
+    <StoryboardShell storyboard={sb} accentColor="#D4AF37">
+      {/* ======================================================= */}
+      {/* BLOCK 01: CONTRAST HERO (DEEP OBSIDIAN)                  */}
+      {/* ======================================================= */}
+      <section className="w-full bg-[#0A0906] text-[#F0EDE6] py-16 px-4 sm:px-8 border-b border-white/10">
+        <div className="max-w-7xl mx-auto space-y-8">
+          <div className="border border-white/15 bg-[#12100C] p-6 sm:p-8">
+            <div className="text-[10px] font-mono tracking-widest uppercase text-[#D4AF37] font-bold mb-2">
+              ■ 01 // TWO EXTREMES OF PACKAGING ARCHITECTURE
+            </div>
+            <h2 className="text-2xl sm:text-4xl font-light text-white mb-3" style={{ fontFamily: 'var(--f-display, "Doto", sans-serif)' }}>
+              Celebratory Luxury Gifting &amp; High-Velocity Mass Snacking.
+            </h2>
+            <p className="text-sm text-white/80 max-w-3xl leading-relaxed font-sans">
+              From gold-foiled rigid trays with modular cavities for Shell and corporate clients to 80,000-unit preformed snack pouches cost-engineered down to ₹2.85 per unit.
+            </p>
           </div>
         </div>
       </section>
 
-      <section className="gf-s">
-        <div className="gf-c">
-          <div className="gf-label gfv">Project Context &amp; Scope</div>
-          <div className="gf-title gfv">
-            Execution &amp;<br /><em>Form Factors.</em>
-          </div>
-          <div className="gf-body gfv" style={{marginBottom:'2.5rem'}}>
-            <p><strong>Project Credit:</strong> Art direction, packaging design, structural development, 3D visualisation and production coordination &mdash; H P Shivaraj.</p>
-            <p style={{marginTop:'0.8rem'}}><strong>Context:</strong> Jus’Amazin &middot; Festive and corporate gifting &middot; Multiple project phases across 2024&ndash;2025.</p>
-          </div>
-
-          <div className="gf-metrics-strip gfv">
-            {METRICS.map((m, i) => (
-              <div key={i} className="gf-metric-card">
-                <div className="gf-metric-n">{m.n}</div>
-                <div className="gf-metric-l">{m.l}</div>
+      {/* ======================================================= */}
+      {/* BLOCK 02: FOUR DISTINCT GIFTING WORLDS (2x2 GRID)        */}
+      {/* ======================================================= */}
+      <section className="w-full bg-[#0A0906] text-[#F0EDE6] py-20 px-4 sm:px-8 border-b border-white/10">
+        <div className="max-w-7xl mx-auto space-y-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-white/10">
+            <div>
+              <div className="text-[10px] font-mono tracking-widest uppercase text-[#D4AF37] font-bold mb-2">
+                ■ 02 // MODULAR STRUCTURAL ARCHITECTURE
               </div>
-            ))}
+              <h2
+                className="text-3xl sm:text-5xl font-light tracking-tight text-[#F0EDE6]"
+                style={{ fontFamily: 'var(--f-display, "Doto", sans-serif)' }}
+              >
+                Four Distinct Moods. One Modular Box System.
+              </h2>
+            </div>
+            <p className="text-xs sm:text-sm text-[#F0EDE6]/70 max-w-md font-sans leading-relaxed">
+              Standardized outer die lines accommodate swappable internal cavity inserts for three 125g jars, two 200g jars, or pouch combinations without retooling cutting dies.
+            </p>
           </div>
-        </div>
-      </section>
 
-      <section className="gf-s">
-        <div className="gf-c">
-          <div className="gf-label gfv">Architectural Gallery</div>
-          <div className="gf-title gfv">
-            Structural Form &amp;<br /><em>3D Visualisation.</em>
-          </div>
-          <p className="gf-body gfv">
-            Boxes, jars, and pouches were modeled and rendered in composite 3D presentations to evaluate structural proportion and physical lighting prior to dieline finalization and industrial press runs.
-          </p>
-
-          <div className="gf-grid">
-            {GALLERY.map((g) => (
-              <div key={g.id} className="gf-item gfv">
-                <div className="gf-img-wrap">
-                  <img src={g.src} alt={g.title} loading="lazy" />
-                </div>
-                <div className="gf-info">
-                  <div className="gf-item-title">{g.title}</div>
-                  <div className="gf-item-desc">{g.desc}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <div className="gf-c">
-        <div className="gf-soul gfv">
-          <div className="gf-soul-inner">
-            <blockquote className="gf-soul-q">
-              &ldquo;Art direction across connected physical and visual elements: <strong>packaging graphics</strong>, <strong>structural formats</strong>, product arrangement and <strong>rendered presentation</strong>.&rdquo;
-            </blockquote>
-          </div>
-        </div>
-      </div>
-
-      <section className="gf-s">
-        <div className="gf-c">
-          <div className="gf-label gfv">Production &amp; Prepress</div>
-          <div className="gf-title gfv">
-            Technical &amp;<br /><em>Finishing Standards.</em>
-          </div>
-          <div className="gf-fb-grid">
-            {PRODUCTION_CRITERIA.map((crit, i) => (
-              <div key={i} className="gf-fb-card gfv">
-                <div className="gf-fb-q">&ldquo;{crit.q}&rdquo;</div>
+          {/* 2x2 Brutalist Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {GIFTING_WORLDS.map((box, idx) => (
+              <div
+                key={box.name}
+                className="border-2 border-white/15 bg-[#12100C] p-6 flex flex-col justify-between group hover:border-[#D4AF37] transition-all"
+              >
                 <div>
-                  <div className="gf-fb-n">{crit.n}</div>
-                  <div className="gf-fb-r">{crit.r}</div>
+                  <div className="flex items-center justify-between pb-3 border-b border-white/10 text-[10px] font-mono text-white/60 mb-4">
+                    <span className="text-[#D4AF37] font-bold">DIRECTION 0{idx + 1}</span>
+                    <span className="text-white/80">{box.mood}</span>
+                  </div>
+
+                  <div className="relative aspect-[16/10] bg-black overflow-hidden border border-white/10 mb-4">
+                    <img
+                      src={box.img}
+                      alt={box.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                    />
+                  </div>
+
+                  <h3 className="text-xl font-bold text-white mb-1">{box.name}</h3>
+                  <div className="text-xs font-mono text-[#D4AF37] mb-2">{box.tag}</div>
+                  <p className="text-xs text-white/75 leading-relaxed font-sans">{box.desc}</p>
+                </div>
+
+                <div className="text-[10px] font-mono text-white/50 pt-3 border-t border-white/10 mt-4">
+                  Spot Gold Foil · Custom Cavity Fitment · Rigid E-Flute
                 </div>
               </div>
             ))}
           </div>
+
+          {/* Structural Engineering Strip */}
+          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 p-4 border border-white/15 bg-white/[0.02] text-xs font-mono text-white/80">
+            <div>
+              <span className="text-[#D4AF37] font-bold block mb-1">01. HEAVY GSM TOLERANCES</span>
+              <span>1200 GSM Kappa board + 150 GSM printed art paper wrapper</span>
+            </div>
+            <div>
+              <span className="text-[#D4AF37] font-bold block mb-1">02. MODULAR CAVITIES</span>
+              <span>Die-cut swappable partitions for multiple jar heights</span>
+            </div>
+            <div>
+              <span className="text-[#D4AF37] font-bold block mb-1">03. SPOT GOLD FOIL</span>
+              <span>Curated hot-stamping plates with 0.3mm hairline registration</span>
+            </div>
+            <div>
+              <span className="text-[#D4AF37] font-bold block mb-1">04. CORPORATE RUNS</span>
+              <span>Shell, Laundrymate 100-box corporate orders, Nature’s Basket</span>
+            </div>
+          </div>
         </div>
       </section>
 
-      <div className="gf-c" style={{marginTop:'3rem', marginBottom:'3rem'}}>
-        <div className="gf-footer" style={{borderTop:'none', padding:'0'}}>
-          <div className="gf-label">Category Directories {'>>>'}</div>
-          <div className="gf-footer-links" style={{marginTop:'1rem', marginBottom:'0'}}>
-            {NAV.map((n) => (
-              <Link key={n.l} href={n.h} className="gf-footer-link">
-                {n.l}
-              </Link>
-            ))}
+      {/* ======================================================= */}
+      {/* BLOCK 03: SNACK ECONOMICS EVOLUTION (WARM ARCHIVAL PAPER) */}
+      {/* ======================================================= */}
+      <section className="w-full bg-[#F4F0E6] text-[#14120E] py-20 px-4 sm:px-8 border-b-2 border-[#14120E]">
+        <div className="max-w-7xl mx-auto space-y-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[#14120E]/20">
+            <div>
+              <div className="text-[10px] font-mono tracking-widest uppercase text-[#D4AF37] font-bold mb-2">
+                ■ 03 // PACKAGING EVOLUTION &amp; UNIT ECONOMICS
+              </div>
+              <h2
+                className="text-3xl sm:text-5xl font-bold tracking-tight text-[#14120E]"
+                style={{ fontFamily: 'var(--f-display, "Doto", sans-serif)' }}
+              >
+                Packaging That Evolves With Commercial Velocity.
+              </h2>
+            </div>
+            <div className="border-2 border-[#D4AF37] bg-white p-4 text-right">
+              <div className="text-[10px] font-mono text-[#D4AF37] uppercase font-bold">
+                SCALE CONSOLIDATION
+              </div>
+              <div className="text-xl font-bold text-[#14120E] font-mono">
+                ₹7.85 → ₹2.85 / pouch
+              </div>
+              <div className="text-[10px] font-mono text-[#14120E]/60">
+                -63.7% Unit Cost Reduction
+              </div>
+            </div>
+          </div>
+
+          {/* 3-Stage Progression */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="border-2 border-[#14120E]/20 bg-white p-6 space-y-3">
+              <div className="text-[10px] font-mono text-[#14120E]/50 font-bold uppercase">
+                STAGE 01 // 2025 HYPOTHESIS TESTING
+              </div>
+              <h3 className="text-lg font-bold text-[#14120E]">
+                50,000 Transparent PP Stickers
+              </h3>
+              <p className="text-xs text-[#14120E]/80 leading-relaxed font-sans">
+                Applied to generic pouches to validate customer flavor preferences and velocity in Bengaluru gourmet stores without committing capex to cylinder runs.
+              </p>
+            </div>
+
+            <div className="border-2 border-[#14120E]/20 bg-white p-6 space-y-3">
+              <div className="text-[10px] font-mono text-[#14120E]/50 font-bold uppercase">
+                STAGE 02 // EARLY 2026 CONSOLIDATION
+              </div>
+              <h3 className="text-lg font-bold text-[#14120E]">
+                Modular Yellow &amp; Blue Pouches
+              </h3>
+              <p className="text-xs text-[#14120E]/80 leading-relaxed font-sans">
+                Pre-printed base pouches categorized by product line (Savoury Snacks vs Sweet Bites) with flavor-specific front-of-pack over-stickers.
+              </p>
+            </div>
+
+            <div className="border-2 border-[#D4AF37] bg-white p-6 space-y-3 shadow-md">
+              <div className="text-[10px] font-mono text-[#D4AF37] font-bold uppercase">
+                STAGE 03 // JUL 2026 INDUSTRIAL SCALE
+              </div>
+              <h3 className="text-lg font-bold text-[#14120E]">
+                80,000 Preformed Center-Seal Pouches
+              </h3>
+              <p className="text-xs text-[#14120E]/90 leading-relaxed font-sans">
+                Consolidated 8 snack SKUs into volume rotogravure press runs, locking unit packaging cost down from ₹7.85 to ₹2.85 per pack.
+              </p>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <Footer />
-      <Script id="gf-init" strategy="lazyOnload">{`(function(){function init(){var obs=new IntersectionObserver(function(e){e.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}})},{threshold:.05});document.querySelectorAll('.gfv').forEach(function(e){obs.observe(e)});setTimeout(function(){document.querySelectorAll('.gfv').forEach(function(e){e.classList.add('vis')})},2000);if(window.innerWidth<=900)document.querySelectorAll('.gfv').forEach(function(e){e.classList.add('vis')})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();(function w(){if(typeof Lenis==='undefined'){setTimeout(w,80);return}try{var l=new Lenis({duration:1.2,smooth:true,smoothTouch:false});function r(t){l.raf(t);requestAnimationFrame(r)}requestAnimationFrame(r)}catch(e){}})()})();`}</Script>
-    </>
-  )
+      {/* ======================================================= */}
+      {/* BLOCK 04: 360° SPATIAL & TRADE EXTENSION (OBSIDIAN)      */}
+      {/* ======================================================= */}
+      <section className="w-full bg-[#0A0906] text-[#F0EDE6] py-20 px-4 sm:px-8">
+        <div className="max-w-7xl mx-auto space-y-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-white/10">
+            <div>
+              <div className="text-[10px] font-mono tracking-widest uppercase text-[#D4AF37] font-bold mb-2">
+                ■ 04 // SPATIAL &amp; TRADE BRAND EXTENSION
+              </div>
+              <h2
+                className="text-3xl sm:text-5xl font-light tracking-tight text-[#F0EDE6]"
+                style={{ fontFamily: 'var(--f-display, "Doto", sans-serif)' }}
+              >
+                Scaling From a 35g Pouch to a 9.6-Foot Exhibition Wall.
+              </h2>
+            </div>
+            <p className="text-xs sm:text-sm text-[#F0EDE6]/70 max-w-md font-sans leading-relaxed">
+              Brand architecture carried consistently into physical retail structures, international trade pavilions, and urban EV delivery fleets.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {/* 5ft FSU */}
+            <div className="border-2 border-white/15 bg-[#12100C] p-6 space-y-4">
+              <div className="text-[10px] font-mono text-[#D4AF37] font-bold uppercase">
+                01. 5FT RETAIL FSU
+              </div>
+              <div className="relative aspect-[3/4] bg-black overflow-hidden border border-white/10">
+                <img
+                  src="/images/jusamazin/pos/fsu_retail_display.png"
+                  alt="5ft modular freestanding display unit"
+                  className="w-full h-full object-contain p-2"
+                  loading="lazy"
+                />
+              </div>
+              <h3 className="text-base font-bold text-white">Freestanding Retail Display</h3>
+              <p className="text-xs text-white/70 font-sans leading-relaxed">
+                Gravity-fed wooden shelving supporting up to 50kg of glass jars with laser-cut acrylic logo headers for supermarket aisle ends.
+              </p>
+            </div>
+
+            {/* Millet Expo Backdrop */}
+            <div className="border-2 border-white/15 bg-[#12100C] p-6 space-y-4">
+              <div className="text-[10px] font-mono text-[#D4AF37] font-bold uppercase">
+                02. MILLET EXPO 2026 BACKDROP
+              </div>
+              <div className="relative aspect-[3/4] bg-black overflow-hidden border border-white/10">
+                <img
+                  src="/images/jusamazin/process/proof_print_05.jpg"
+                  alt="9.6 x 8 ft exhibition backdrop"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <h3 className="text-base font-bold text-white">9.6 × 8 Foot Exhibition Wall</h3>
+              <p className="text-xs text-white/70 font-sans leading-relaxed">
+                High-resolution vector art direction scaled for large-format seamless fabric backdrops across national food trade exhibitions.
+              </p>
+            </div>
+
+            {/* EV Fleet Wrap */}
+            <div className="border-2 border-white/15 bg-[#12100C] p-6 space-y-4">
+              <div className="text-[10px] font-mono text-[#D4AF37] font-bold uppercase">
+                03. EV DELIVERY FLEET VINYL
+              </div>
+              <div className="relative aspect-[3/4] bg-black overflow-hidden border border-white/10">
+                <img
+                  src="/images/jusamazin/process/proof_print_01.jpg"
+                  alt="EV delivery van vehicle wrap"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <h3 className="text-base font-bold text-white">Vehicle Fleet Graphics</h3>
+              <p className="text-xs text-white/70 font-sans leading-relaxed">
+                Durable cast-vinyl vehicle decals optimized for high-contrast viewing at 40 km/h in Bengaluru urban traffic.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </StoryboardShell>
+  );
 }

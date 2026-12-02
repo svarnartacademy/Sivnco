@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sivnco.in/sitemap.xml
+Sitemap: https://www.sivnco.in/sitemap.xml

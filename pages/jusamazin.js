@@ -335,7 +335,7 @@ export default function JusAmazin() {
             End-to-end brand system for a high-growth clean nutrition brand — packaging across 7 product families and 85+ commercial SKUs, 3D renders, retail POS, and guidelines that scaled with the company.
           </p>
           <div className="hero-meta rv" style={{transitionDelay:'.4s'}}>
-            {[['Client','Jus Amazin Pvt. Ltd.'],['Role','Manager - Communication Design'],['Year','2023 — Present'],['Type','Brand · Packaging · Social']].map(([l,v])=>(
+            {[['Client','Jus\'Amazin Pvt. Ltd.'],['Role','Manager - Communication Design'],['Year','2023 — Present'],['Type','Brand · Packaging · Social']].map(([l,v])=>(
               <div key={l} className="meta"><label>{l}</label><span>{v}</span></div>
             ))}
           </div>
@@ -493,7 +493,7 @@ export default function JusAmazin() {
               </h3>
             </div>
             <p className="body" style={{ margin: 0, fontSize: '1rem', lineHeight: '1.8' }}>
-              A cinematic expression of Jus Amazin&apos;s brand identity. This brand film captures the essence of clean-label nutrition, illustrating the craftsmanship, quality, and organic vibrancy behind the products. Translating print brand guidelines into fluid motion design, it serves as the master visual anchor for digital campaigns.
+              A cinematic expression of Jus'Amazin&apos;s brand identity. This brand film captures the essence of clean-label nutrition, illustrating the craftsmanship, quality, and organic vibrancy behind the products. Translating print brand guidelines into fluid motion design, it serves as the master visual anchor for digital campaigns.
             </p>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', background: 'rgba(240,237,230,0.03)', border: '1px solid rgba(240,237,230,0.08)', borderRadius: '16px', padding: '1.2rem 1.4rem' }}>
               <div>
@@ -732,7 +732,7 @@ export default function JusAmazin() {
         <div className="s-label rv">06 — Behind The Scenes</div>
         <h2 className="s-title rv">Design Process<br/><i>&amp; In-Progress Work.</i></h2>
         <p className="body rv" style={{marginBottom:'3rem'}}>
-          An intimate look into the drawing board iterations, press proofing, substrate trials, and retail shelf pickups that brought the Jus Amazin brand system to life.
+          An intimate look into the drawing board iterations, press proofing, substrate trials, and retail shelf pickups that brought the Jus'Amazin brand system to life.
         </p>
 
         {/* Filter buttons */}

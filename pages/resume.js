@@ -1,13 +1,17 @@
+import { useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import FluidAmbientCanvas from '../components/ui/FluidAmbientCanvas';
+import RoleLensBar from '../components/storyboard/RoleLensBar';
 import { PROFILE, VERSIONS, PROJECTS } from '../lib/hiring';
+import { ROLE_LENSES } from '../lib/portfolioData';
 
 export default function Resume() {
-  const version = 'packaging';
-  const selected = VERSIONS[version];
+  const [version, setVersion] = useState('packaging');
+  const selected = VERSIONS[version] || VERSIONS.packaging;
+  const currentLens = ROLE_LENSES[version] || ROLE_LENSES.packaging;
 
   return (
     <>
@@ -17,13 +21,13 @@ export default function Resume() {
           name="description"
           content="Commercial packaging design leadership, retail insights, 85+ SKUs, 277 master print artworks. CAVA University of Mysore gold medalist. ATS-friendly record &amp; printable PDF."
         />
-        <link rel="canonical" href="https://sivnco.in/resume" />
+        <link rel="canonical" href="https://www.sivnco.in/resume" />
         <meta property="og:title" content="Resume &amp; Experience Record · H P Shivaraj" />
         <meta
           property="og:description"
           content="Commercial packaging design leadership, retail insights, 85+ SKUs, 277 master print artworks. Manager – Communication Design at Jus’Amazin."
         />
-        <meta property="og:url" content="https://sivnco.in/resume" />
+        <meta property="og:url" content="https://www.sivnco.in/resume" />
       </Head>
 
       <Navbar />
@@ -39,9 +43,19 @@ export default function Resume() {
             Commercial packaging design leadership, retail insights, 85+ commercial SKUs, and fine art foundation.
           </p>
 
+          <RoleLensBar activeRole={version} onSelectRole={setVersion} className="my-6" />
+
           <div className="resume-links">
             <a className="resume-btn resume-btn-primary" href={'/resumes/' + selected.file} download>
-              <span>Download resume PDF</span>
+              <span>Download Tailored Resume PDF ({selected.label.split('·')[0].trim()})</span>
+              <span>↓</span>
+            </a>
+            <Link className="resume-btn" href={`/deck?role=${version}`}>
+              <span>View 24-Slide Deck</span>
+              <span>↗</span>
+            </Link>
+            <a className="resume-btn" href={currentLens.deckFile} download>
+              <span>Download Deck PDF</span>
               <span>↓</span>
             </a>
             <button className="resume-btn" onClick={() => window.print()}>
@@ -52,10 +66,6 @@ export default function Resume() {
               <span>Direct Contact</span>
               <span>→</span>
             </Link>
-            <a className="resume-btn" href={'mailto:' + PROFILE.email + '?subject=Inquiry%20regarding%20resume'}>
-              <span>Email Shiv</span>
-              <span>↗</span>
-            </a>
           </div>
         </header>
 

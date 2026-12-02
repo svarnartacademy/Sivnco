@@ -1,251 +1,279 @@
-import Head from 'next/head'
-import Link from 'next/link'
-import Script from 'next/script'
-import ComparisonSlider from '../../components/ui/ComparisonSlider'
-import Navbar from '../../components/Navbar'
-import Footer from '../../components/Footer'
+import React, { useState } from 'react';
+import Head from 'next/head';
+import Link from 'next/link';
+import StoryboardShell from '../../components/storyboard/StoryboardShell';
+import BrutalistComparisonSlider from '../../components/storyboard/BrutalistComparisonSlider';
+import AlignmentLoupe from '../../components/storyboard/AlignmentLoupe';
+import { STORYBOARDS } from '../../lib/portfolioData';
 
-const PILLARS = [
+const SUB_BRANDS = [
   {
-    num: "01",
-    h: "Working with What Already Existed",
-    b: "This project began with an existing product range and inherited design files. I rebuilt and standardised artwork across multiple variants and sizes, working within the brand’s established product communication."
+    id: 'lilstars',
+    name: "Lil'Stars Kids Nutrition",
+    accent: '#FF6B6B',
+    delta: 'Hand-drawn animal caricatures + playful display fonts, anchored by parent Jus’Amazin 100% clean ingredient standards.',
+    packagingTypes: 'Millet Pancake Mix Cartons & 200g Nut Butter Jars',
+    link: '/jusamazin/lilstars'
   },
   {
-    num: "02",
-    h: "Bringing Consistency to the Range",
-    b: "My work addressed the relationship between visual areas, colour, typography and product information. It extended across container sizes and Glass/PET presentations, with print-ready masters maintained for ongoing production."
+    id: 'mom2b',
+    name: 'Mom2B Maternal Wellness',
+    accent: '#9B51E0',
+    delta: 'Deep jewel tones, elegant maternal serif typography, and clinical folic acid/iron nutrient callout grids.',
+    packagingTypes: 'Folic Seed Butter Jars & Nutritional Sachets',
+    link: '/jusamazin/mom2b'
   },
   {
-    num: "03",
-    h: "40/60 Proportional Architecture",
-    b: "Restructured the front-of-pack layout into a disciplined 40/60 proportion: 40% visual identity and chromatic variant markers, 60% structured product information, allergen callouts, and clean-nutrition seals."
-  },
-  {
-    num: "04",
-    h: "What the Project Demonstrates",
-    b: "Design judgement within an established brand: deciding what to retain, what to standardise and how to carry a coherent system across a large family. Redesign, artwork development, and production coordination."
+    id: 'gourmet',
+    name: 'Gourmet Modern Trade (Nature’s Basket / Foodhall)',
+    accent: '#D4AF37',
+    delta: 'Matte gold foil highlights, heavy uncoated textured paper stock, and French botanical ingredient engravings.',
+    packagingTypes: 'Premium Glass Jars & Gifting Rigid Hampers',
+    link: '/jusamazin/gifting'
   }
-]
+];
 
-const PRODUCTION_CRITERIA = [
-  {
-    n: "40/60 Layout Geometry",
-    r: "Grid Architecture",
-    q: "Rebuilt label geometry with a disciplined 40/60 proportion between brand visual identity and mandatory regulatory/nutritional information."
-  },
-  {
-    n: "Dual-Substrate Parity",
-    r: "Material Strategy",
-    q: "Standardized artwork layouts across cylindrical glass jars (modern trade distribution) and wide-mouth PET tubs (quick commerce and D2C)."
-  },
-  {
-    n: "Color-Coded Variant Logic",
-    r: "Visual Direction",
-    q: "Established clear hue separations across almonds, peanuts, cashews, and seeds, enabling immediate shopper navigation on crowded shelves."
-  },
-  {
-    n: "Vector Master Maintenance",
-    r: "Prepress Ops",
-    q: "Consolidated fragmented inherited files into verified, print-ready Illustrator vector masters with standardized dielines and color separations."
-  }
-]
+export default function CorePackagingPage() {
+  const sb = STORYBOARDS.coreSystem;
+  const [activeSubBrand, setActiveSubBrand] = useState('lilstars');
+  const selectedBrand = SUB_BRANDS.find((b) => b.id === activeSubBrand) || SUB_BRANDS[0];
 
-const CSS = `
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--cp-bg:#0A0906;--cp-white:#F0EDE6;--cp-accent:#0066FF;--cp-muted:rgba(240,237,230,0.65);--cp-border:rgba(240,237,230,0.08);--cp-glass:rgba(240,237,230,0.03);--D:'Doto',sans-serif;--S:'Urbanist',sans-serif;--M:'Urbanist',sans-serif}
-html{scroll-behavior:smooth}body{background:var(--cp-bg);color:var(--cp-white);font-family:var(--S);overflow-x:hidden}a{color:inherit;text-decoration:none}
-
-.cp-hero{min-height:100vh;display:flex;align-items:flex-end;position:relative;overflow:hidden;border-bottom:1px solid var(--cp-border)}
-.cp-hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 25% 75%,rgba(0,102,255,0.18),transparent 55%),radial-gradient(ellipse at 80% 20%,rgba(160,160,160,0.08),transparent 55%),var(--cp-bg);animation:cpShift 10s ease-in-out infinite}
-@keyframes cpShift{0%,100%{opacity:.85}50%{opacity:1}}
-.cp-hero-inner{position:relative;z-index:2;padding:0 5vw 5rem;width:100%}
-.cp-hero-tag{font-family:var(--M);font-size:.6rem;letter-spacing:.25em;color:var(--cp-accent);margin-bottom:2rem}
-.cp-hero h1{font-family:var(--D);font-weight:900;font-size:clamp(4.5rem,13vw,13rem);line-height:1.05;}.cp-hero h1 span{color:var(--cp-accent)}
-.cp-hero h1 em{font-style:normal;color:var(--cp-muted);font-family:var(--S);font-weight:300;display:block;font-size:.35em;margin-top:1rem;line-height:1.6;max-width:640px}
-.cp-c{max-width:1200px;margin:0 auto;padding:0 5vw}.cp-s{padding:8rem 0;border-bottom:1px solid var(--cp-border)}
-.cp-label{font-family:var(--M);font-size:.58rem;letter-spacing:.22em;color:var(--cp-accent);margin-bottom:1.5rem}
-.cp-title{font-family:var(--D);font-weight:900;font-size:clamp(2.8rem,6vw,6.5rem);line-height:1.05;margin-bottom:2.5rem}.cp-title em{font-style:normal;color:var(--cp-muted);font-family:var(--S);font-weight:300}
-.cp-body{font-size:1.1rem;line-height:1.9;color:var(--cp-muted);max-width:640px}
-.cp-pillars{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--cp-border);min-height:80vh}
-.cp-pill-left{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:4rem;background:var(--cp-bg)}
-.cp-pill-right{display:flex;flex-direction:column}
-.cp-pill-card{background:var(--cp-bg);padding:4rem;border-bottom:1px solid var(--cp-border);min-height:50vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
-.cp-pill-card::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(0,102,255,0.08),transparent 70%);opacity:0;transition:.4s;pointer-events:none}.cp-pill-card:hover::after{opacity:1}
-.cp-pill-card h3{font-family:var(--D);font-weight:900;font-size:clamp(2rem,4vw,3.5rem);margin-bottom:1.5rem}.cp-pill-card p{font-size:1.05rem;line-height:1.9;color:var(--cp-muted);max-width:520px}
-.cp-ba{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--cp-border);border:1px solid var(--cp-border);margin-top:3rem}
-.cp-ba-side{background:var(--cp-bg);padding:3rem;position:relative;overflow:hidden}.cp-ba-side.after{background:rgba(0,102,255,0.03)}
-.cp-ba-side::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(0,102,255,0.08),transparent 70%);opacity:0;transition:.4s;pointer-events:none}.cp-ba-side:hover::after{opacity:1}
-.cp-ba-tag{font-family:var(--M);font-size:.55rem;letter-spacing:.2em;padding:.35rem 1rem;border:1px solid var(--cp-border);display:inline-block;border-radius:20px;margin-bottom:1.5rem}
-.cp-ba-side.after .cp-ba-tag{border-color:var(--cp-accent);color:var(--cp-accent)}
-.cp-ba-text{font-size:1.05rem;line-height:1.85;color:var(--cp-muted)}
-.cp-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--cp-border);margin-top:3rem}
-.cp-metric{background:var(--cp-bg);padding:3rem 2rem;text-align:center;position:relative;overflow:hidden}.cp-metric::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(0,102,255,0.1),transparent 70%);opacity:0;transition:.4s;pointer-events:none}.cp-metric:hover::after{opacity:1}
-.cp-metric-n{font-family:var(--D);font-weight:900;font-size:clamp(2.5rem,5vw,4.5rem);color:var(--cp-accent);line-height:1}.cp-metric-l{font-family:var(--M);font-size:.5rem;letter-spacing:.15em;color:var(--cp-muted);margin-top:.6rem}
-.cp-soul{background:rgba(0,102,255,0.02);padding:10rem 0;text-align:center}
-.cp-soul-q{font-family:var(--S);font-size:clamp(1.15rem,2vw,1.7rem);line-height:2;color:var(--cp-muted);max-width:780px;margin:0 auto;font-weight:300}.cp-soul-q strong{color:var(--cp-white);font-weight:500}
-.cp-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--cp-border)}
-.cp-gal-item{background:var(--cp-glass);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-family:var(--D);font-weight:900;font-size:.7rem;letter-spacing:.12em;color:rgba(240,237,230,0.08);transition:background .3s}.cp-gal-item:hover{background:rgba(0,102,255,0.06)}
-.cp-fb-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--cp-border);border:1px solid var(--cp-border)}
-.cp-fb-card{background:var(--cp-bg);padding:2.5rem;display:flex;flex-direction:column;gap:1.2rem;position:relative;overflow:hidden}
-.cp-fb-card::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(0,102,255,0.08),transparent 70%);opacity:0;transition:.4s;pointer-events:none}.cp-fb-card:hover::after{opacity:1}
-.cp-fb-q{font-size:1rem;line-height:1.85;color:var(--cp-muted);font-style:italic;flex:1}
-.cp-fb-n{font-family:var(--D);font-weight:900;font-size:1.1rem}.cp-fb-r{font-family:var(--M);font-size:.5rem;letter-spacing:.18em;color:var(--cp-accent);margin-top:.15rem}
-.cp-footer{padding:4rem 0 2.5rem;border-top:1px solid var(--cp-border)}
-.cp-footer-links{display:flex;flex-wrap:wrap;gap:2rem;margin:2rem 0 3rem}.cp-footer-link{font-family:var(--D);font-weight:900;font-size:clamp(1.4rem,3vw,2.2rem);color:var(--cp-muted);transition:color .3s}.cp-footer-link:hover{color:var(--cp-accent)}
-.cp-footer-meta{display:flex;justify-content:space-between;font-family:var(--M);font-size:.5rem;letter-spacing:.15em;color:rgba(240,237,230,0.25);padding-top:2rem;border-top:1px solid var(--cp-border)}
-.cpv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}.cpv.vis{opacity:1;transform:translateY(0)}
-@media(max-width:900px){.cp-pillars{grid-template-columns:1fr}.cp-pill-left{position:relative;height:auto;padding:3rem 2rem}.cp-pill-card{padding:3rem 2rem;min-height:auto}.cp-ba{grid-template-columns:1fr}.cp-metrics{grid-template-columns:repeat(2,1fr)}.cp-gallery{grid-template-columns:1fr 1fr}.cp-fb-grid{grid-template-columns:1fr}.cp-footer-meta{flex-direction:column;gap:.8rem}}
-@media(max-width:540px){.cp-hero h1{font-size:clamp(2.2rem,11vw,4.2rem)}.cp-s{padding:4rem 0}.cp-soul{padding:5rem 0}.cp-gallery{grid-template-columns:1fr}}
-`
-
-const NAV = [
-  { l: 'Superfoods', h: '/jusamazin/superfoods' },
-  { l: 'Lil\'Stars', h: '/jusamazin/lilstars' },
-  { l: 'Mom2B', h: '/jusamazin/mom2b' },
-  { l: 'Bars', h: '/jusamazin/bars' },
-  { l: 'Snacks', h: '/jusamazin/snacks' },
-  { l: 'Festive Gifting', h: '/jusamazin/gifting' },
-  { l: 'Retail POS', h: '/jusamazin/retail-pos' }
-]
-
-export default function CorePackaging() {
   return (
-    <>
-      <Head>
-        
-        <meta charSet="UTF-8"/>
-        <meta name="viewport" content="width=device-width,initial-scale=1"/>
-        
-        
-        <link rel="preconnect" href="https://fonts.googleapis.com"/>
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous"/>
-        <link href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
-        <style dangerouslySetInnerHTML={{__html:CSS}}/>
-      </Head>
-
-      <Script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js" strategy="afterInteractive"/>
-      <Navbar backLink="/work" backLabel="← Work Directory" />
-
-      <div className="cp-hero">
-        <div className="cp-hero-bg"/>
-        <div className="cp-hero-inner">
-          <div className="br-label acid mb-3">■ 09 // CORE JARS &middot; BRINGING A RANGE TOGETHER</div>
-          <h1>Core<br/><span>Jars</span><br/>Range<em>A redesign and standardisation project across an existing nut-butter packaging range. Standardising 38+ jar variants under one coherent visual architecture.</em></h1>
-        </div>
-      </div>
-
-      <section className="cp-s" style={{padding:0,borderBottom:'none'}}>
-        <div className="cp-pillars">
-          <div className="cp-pill-left">
-            <div className="cp-label cpv">Strategy</div>
-            <div className="cp-title cpv">System<br/><em>Architecture.</em></div>
-            <p className="cp-body cpv">The strategic framework behind standardising an inherited range into a consistent, recognizable retail presence.</p>
+    <StoryboardShell storyboard={sb} accentColor="#2D6A4F">
+      {/* ======================================================= */}
+      {/* BLOCK 01: PANORAMIC TAXONOMY & RANGE CONTEXT             */}
+      {/* ======================================================= */}
+      <section className="w-full bg-[#0A0906] text-[#F0EDE6] py-16 px-4 sm:px-8 border-b border-white/10">
+        <div className="max-w-7xl mx-auto space-y-8">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 border-2 border-white/15 bg-[#12100C] text-center">
+            <div>
+              <div className="text-2xl sm:text-3xl font-extrabold text-[#2D6A4F] font-mono">15+</div>
+              <div className="text-[10px] font-mono uppercase tracking-wider text-white/60">Product Families</div>
+            </div>
+            <div>
+              <div className="text-2xl sm:text-3xl font-extrabold text-[#2D6A4F] font-mono">85+</div>
+              <div className="text-[10px] font-mono uppercase tracking-wider text-white/60">Commercial SKUs</div>
+            </div>
+            <div>
+              <div className="text-2xl sm:text-3xl font-extrabold text-[#2D6A4F] font-mono">277</div>
+              <div className="text-[10px] font-mono uppercase tracking-wider text-white/60">Print Masters</div>
+            </div>
+            <div>
+              <div className="text-2xl sm:text-3xl font-extrabold text-[#2D6A4F] font-mono">8</div>
+              <div className="text-[10px] font-mono uppercase tracking-wider text-white/60">Structural Formats</div>
+            </div>
           </div>
-          <div className="cp-pill-right">
-            {PILLARS.map((p,i)=>(
-              <div key={i} className="cp-pill-card cpv">
-                <div className="cp-label">{`0${i+1}`}</div>
-                <h3>{p.h}</h3>
-                <p>{p.b}</p>
+
+          <div className="border border-white/15 bg-[#12100C] p-6 sm:p-8">
+            <h2 className="text-2xl font-bold text-white mb-2" style={{ fontFamily: 'var(--f-display, "Doto", sans-serif)' }}>
+              {sb.sections.rangeHero.title}
+            </h2>
+            <p className="text-sm text-white/80 leading-relaxed font-sans max-w-4xl">
+              {sb.sections.rangeHero.body}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ======================================================= */}
+      {/* BLOCK 02: BEFORE/AFTER 40/60 JAR ARCHITECTURE            */}
+      {/* ======================================================= */}
+      <section className="w-full bg-[#F4F0E6] text-[#14120E] py-20 px-4 sm:px-8 border-b-2 border-[#14120E]">
+        <div className="max-w-7xl mx-auto space-y-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[#14120E]/20">
+            <div>
+              <div className="text-[10px] font-mono tracking-widest uppercase text-[#2D6A4F] font-bold mb-2">
+                ■ 02 // BEFORE &amp; AFTER JAR SYSTEM (38+ VARIANTS)
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="cp-s">
-        <div className="cp-c">
-          <div className="cp-label cpv">Transformation</div>
-          <div className="cp-title cpv">Before<br/><em>and after.</em></div>
-          <div className="cpv" style={{marginBottom:'2.5rem'}}>
-            <ComparisonSlider beforeImage="/images/before/before_jar.jpg" afterImage="/images/jusamazin/bars/amazon_campaign.jpg" beforeLabel="BEFORE: UNLINKED LABELS (AUG 2023)" afterLabel="AFTER: UNIFIED PACKAGING ARCHITECTURE" aspectRatio="16/9" />
-          </div>
-          <div className="cp-ba cpv">
-            <div className="cp-ba-side">
-              <div className="cp-ba-tag">Before — Inherited Files (Aug 2023)</div>
-              <p className="cp-ba-text">No unified system. Inconsistent label layouts between SKUs, uneven font hierarchies, and missing production dieline standards.</p>
+              <h2
+                className="text-3xl sm:text-5xl font-bold tracking-tight text-[#14120E]"
+                style={{ fontFamily: 'var(--f-display, "Doto", sans-serif)' }}
+              >
+                {sb.sections.jarArchitecture.title}
+              </h2>
             </div>
-            <div className="cp-ba-side after">
-              <div className="cp-ba-tag">After — Redesign &amp; Standardisation</div>
-              <p className="cp-ba-text">Standardised across 38+ core jar variants in Glass and PET. Programmatic color logic, 40/60 layout split, and print-ready masters maintained for ongoing factory runs.</p>
+            <p className="text-xs sm:text-sm text-[#14120E]/80 max-w-md font-sans leading-relaxed">
+              {sb.sections.jarArchitecture.body}
+            </p>
+          </div>
+
+          {/* Interactive Comparison Slider */}
+          <div className="space-y-4">
+            <BrutalistComparisonSlider
+              beforeImage={sb.sections.jarArchitecture.beforeImg}
+              afterImage={sb.sections.jarArchitecture.afterImg}
+              beforeLabel="2023 Inherited Agency Jar Label"
+              afterLabel="Unified 40/60 Visual-to-Colour Split (2024–2026)"
+              aspectRatio="16/9"
+            />
+            <div className="flex items-center justify-between text-[11px] font-mono text-[#14120E]/60 pt-2">
+              <span>← Drag slider horizontally to compare legacy label against unified grid →</span>
+              <span className="text-[#2D6A4F] font-bold">1:1 Shelf Proof</span>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="cp-s">
-        <div className="cp-c">
-          <div className="cp-label cpv">Scope &amp; Credits</div>
-          <div className="cp-title cpv">Project<br/><em>Context.</em></div>
-          <div className="cp-body cpv" style={{marginBottom:'2.5rem'}}>
-            <p><strong>Project Credit:</strong> Packaging-system redesign, artwork development and production coordination &mdash; H P Shivaraj. Original brand and inherited artwork pre-date this phase.</p>
-            <p style={{marginTop:'0.8rem'}}><strong>Context:</strong> Jus’Amazin &middot; Existing-range redesign and adaptation across 38+ core jar variants.</p>
-          </div>
-          <div className="cp-metrics cpv">
-            <div className="cp-metric"><div className="cp-metric-n">38+</div><div className="cp-metric-l">Core Jar Variants Restructured</div></div>
-            <div className="cp-metric"><div className="cp-metric-n">40/60</div><div className="cp-metric-l">Layout Proportion (Visual vs Info)</div></div>
-            <div className="cp-metric"><div className="cp-metric-n">Dual</div><div className="cp-metric-l">Glass &amp; PET Substrate Standards</div></div>
-            <div className="cp-metric"><div className="cp-metric-n">In-House</div><div className="cp-metric-l">Vector Masters &amp; Prepress Alignment</div></div>
-          </div>
-        </div>
-      </section>
-
-      <div className="cp-soul">
-        <div className="cp-c">
-          <div className="cp-label cpv" style={{textAlign:'center'}}>Design Thesis</div>
-          <blockquote className="cp-soul-q cpv">
-            &ldquo;Design judgement within an established brand: <strong>deciding what to retain</strong>, <strong>what to standardise</strong>, and how to carry a coherent system across a large family.&rdquo;
-          </blockquote>
-        </div>
-      </div>
-
-      <section className="cp-s" style={{padding:0}}>
-        <div className="cp-gallery">
-          {[
-            {id:'hero_lineup',alt:'Core Jars Hero Lineup',src:'/images/jusamazin/core/hero_lineup.jpg'},
-            {id:'shelf_array',alt:'Supermarket Shelf Alignment',src:'/images/jusamazin/core/shelf_array.jpg'},
-            {id:'variant_matrix',alt:'Variant Color Logic Matrix',src:'/images/jusamazin/core/variant_matrix.jpg'},
-            {id:'label_detail',alt:'Typography & Regulatory Detail',src:'/images/jusamazin/core/label_detail.jpg'},
-            {id:'lifestyle',alt:'Commercial Catalog Photography',src:'/images/jusamazin/core/lifestyle.jpg'},
-            {id:'glass_front',alt:'Glass Front Label Substrate Contrast',src:'/images/jusamazin/jars/glass_front.jpg'}
-          ].map(g=>(
-            <div key={g.id} className="cp-gal-item cpv" style={{position:'relative',overflow:'hidden'}}>
-              <img loading="lazy" src={g.src} alt={g.alt} style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
+      {/* ======================================================= */}
+      {/* BLOCK 03: SUB-BRAND ELASTICITY MATRIX                     */}
+      {/* ======================================================= */}
+      <section className="w-full bg-[#0A0906] text-[#F0EDE6] py-20 px-4 sm:px-8 border-b border-white/10">
+        <div className="max-w-7xl mx-auto space-y-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-white/10">
+            <div>
+              <div className="text-[10px] font-mono tracking-widest uppercase text-[#2D6A4F] font-bold mb-2">
+                ■ 03 // SUB-BRAND ELASTICITY
+              </div>
+              <h2
+                className="text-3xl sm:text-5xl font-light tracking-tight text-[#F0EDE6]"
+                style={{ fontFamily: 'var(--f-display, "Doto", sans-serif)' }}
+              >
+                One System, Three Distinct Buyer Worlds.
+              </h2>
             </div>
-          ))}
+            <p className="text-xs sm:text-sm text-[#F0EDE6]/70 max-w-md font-sans leading-relaxed">
+              Demonstrating how the master packaging spine flexes to capture kids, mothers, and gourmet gifting without diluting parent brand equity.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left 4 cols: Selector Buttons */}
+            <div className="lg:col-span-4 space-y-3">
+              {SUB_BRANDS.map((brand) => (
+                <button
+                  key={brand.id}
+                  type="button"
+                  onClick={() => setActiveSubBrand(brand.id)}
+                  className={`w-full p-4 text-left border transition-all cursor-pointer flex flex-col justify-between ${
+                    brand.id === activeSubBrand
+                      ? 'border-[#2D6A4F] bg-[#2D6A4F]/20 text-white shadow-lg'
+                      : 'border-white/10 bg-white/[0.02] text-white/60 hover:text-white hover:border-white/30'
+                  }`}
+                  style={{ borderRadius: 0 }}
+                >
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-xs font-mono font-bold">{brand.name}</span>
+                    <span className="w-3 h-3 inline-block" style={{ backgroundColor: brand.accent }} />
+                  </div>
+                  <div className="text-[10px] font-mono text-white/50">{brand.packagingTypes}</div>
+                </button>
+              ))}
+            </div>
+
+            {/* Right 8 cols: Detail Panel */}
+            <div className="lg:col-span-8 border-2 border-white/15 bg-[#12100C] p-6 sm:p-8 space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-white/10 text-xs font-mono">
+                <span className="text-[#2D6A4F] font-bold uppercase">{selectedBrand.name}</span>
+                <span className="text-white/50">SUB-BRAND DELTA</span>
+              </div>
+              <h3 className="text-xl font-bold text-white">
+                How the packaging grid flexes for this audience:
+              </h3>
+              <p className="text-sm text-white/80 leading-relaxed font-sans">
+                {selectedBrand.delta}
+              </p>
+              <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+                <span className="text-xs font-mono text-white/60">
+                  Form Factors: {selectedBrand.packagingTypes}
+                </span>
+                <Link
+                  href={selectedBrand.link}
+                  className="px-4 py-2 border border-white/20 text-xs font-mono uppercase tracking-wider text-white hover:bg-white/10"
+                  style={{ borderRadius: 0 }}
+                >
+                  Inspect Case Study ↗
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="cp-s">
-        <div className="cp-c">
-          <div className="cp-label cpv">Production Standards</div>
-          <div className="cp-title cpv">System<br/><em>Criteria.</em></div>
-          <div className="cp-fb-grid">
-            {PRODUCTION_CRITERIA.map((crit,i)=>(
-              <div key={i} className="cp-fb-card cpv">
-                <div className="cp-fb-q">&ldquo;{crit.q}&rdquo;</div>
-                <div>
-                  <div className="cp-fb-n">{crit.n}</div>
-                  <div className="cp-fb-r">{crit.r}</div>
+      {/* ======================================================= */}
+      {/* BLOCK 04: FLOOR-AWARE DESIGN (#master-pouch)             */}
+      {/* ======================================================= */}
+      <section id="master-pouch" className="w-full bg-[#F4F0E6] text-[#14120E] py-20 px-4 sm:px-8 border-b-2 border-[#14120E]">
+        <div className="max-w-7xl mx-auto">
+          <AlignmentLoupe
+            imageSrc={sb.sections.masterPouch.pouchBackImg}
+            frontSrc={sb.sections.masterPouch.pouchImg}
+            title={sb.sections.masterPouch.title}
+          />
+        </div>
+      </section>
+
+      {/* ======================================================= */}
+      {/* BLOCK 05: GOVERNANCE & RFQ PROOF (#governance)           */}
+      {/* ======================================================= */}
+      <section id="governance" className="w-full bg-[#0A0906] text-[#F0EDE6] py-20 px-4 sm:px-8">
+        <div className="max-w-7xl mx-auto space-y-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-white/10">
+            <div>
+              <div className="text-[10px] font-mono tracking-widest uppercase text-[#2D6A4F] font-bold mb-2">
+                ■ 05 // ARTWORK GOVERNANCE &amp; RFQ PROOF
+              </div>
+              <h2
+                className="text-3xl sm:text-5xl font-light tracking-tight text-[#F0EDE6]"
+                style={{ fontFamily: 'var(--f-display, "Doto", sans-serif)' }}
+              >
+                {sb.sections.governance.title}
+              </h2>
+            </div>
+            <p className="text-xs sm:text-sm text-[#F0EDE6]/70 max-w-md font-sans leading-relaxed">
+              Zero-waste prepress discipline across 10+ printing partners in Bengaluru, Mumbai, and Ahmedabad.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left 7 cols: 10-Point Pre-Release QC Checklist */}
+            <div className="lg:col-span-7 border-2 border-white/15 bg-[#12100C] p-6 sm:p-8 space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-white/10 text-xs font-mono">
+                <span className="text-[#2D6A4F] font-bold uppercase">PREPRESS PROTOCOL</span>
+                <span className="text-white/60">10-POINT RELEASE GATE</span>
+              </div>
+              <div className="space-y-2.5">
+                {sb.sections.governance.checklist.map((rule, idx) => (
+                  <div key={idx} className="flex items-start gap-3 text-xs text-white/80 font-sans">
+                    <span className="text-[#2D6A4F] font-mono font-bold flex-shrink-0">
+                      0{idx + 1 < 10 ? '0' + (idx + 1) : idx + 1}.
+                    </span>
+                    <span>{rule}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Right 5 cols: 3 Concrete Proof Cards */}
+            <div className="lg:col-span-5 space-y-6">
+              {/* RFQ Proof Card */}
+              <div className="border-2 border-[#2D6A4F] bg-[#12100C] p-6">
+                <div className="text-[10px] font-mono text-[#2D6A4F] font-bold uppercase mb-2">
+                  6-VENDOR COMPETITIVE RFQ SAVINGS
+                </div>
+                <div className="text-2xl font-bold text-white mb-2 font-mono">
+                  ₹1.40 → ₹0.75 / label
+                </div>
+                <p className="text-xs text-white/80 leading-relaxed font-sans">
+                  {sb.sections.governance.rfqSaving}
+                </p>
+                <div className="text-[10px] font-mono text-[#2D6A4F] mt-3 pt-2 border-t border-white/10">
+                  46.4% Quoted Savings on 28,000-Unit Batch
                 </div>
               </div>
-            ))}
+
+              {/* Master Directory Governance */}
+              <div className="border border-white/15 bg-[#12100C] p-6">
+                <div className="text-[10px] font-mono text-white/60 font-bold uppercase mb-2">
+                  277 PRINT-READY PRODUCTION MASTERS
+                </div>
+                <p className="text-xs text-white/80 leading-relaxed font-sans">
+                  Maintained in a strict, single-version-of-truth master directory with zero external agency retainers. Dual sign-off required for all regulatory and barcode changes.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
-
-      <div className="cp-c" style={{marginTop:'3rem', marginBottom:'3rem'}}>
-        <div className="cp-footer" style={{borderTop:'none', padding:'0'}}>
-          <div className="cp-label">Explore Systems {'>>>'}</div>
-          <div className="cp-footer-links" style={{marginTop:'1rem', marginBottom:'0'}}>
-            {NAV.map(n=>(<Link key={n.l} href={n.h} className="cp-footer-link">{n.l}</Link>))}
-          </div>
-        </div>
-      </div>
-
-      <Footer />
-      <Script id="cp-init" strategy="lazyOnload">{`(function(){function init(){var obs=new IntersectionObserver(function(e){e.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}})},{threshold:.05});document.querySelectorAll('.cpv').forEach(function(e){obs.observe(e)});setTimeout(function(){document.querySelectorAll('.cpv').forEach(function(e){e.classList.add('vis')})},2000);if(window.innerWidth<=900)document.querySelectorAll('.cpv').forEach(function(e){e.classList.add('vis')})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();(function w(){if(typeof Lenis==='undefined'){setTimeout(w,80);return}try{var l=new Lenis({duration:1.2,smooth:true,smoothTouch:false});function r(t){l.raf(t);requestAnimationFrame(r)}requestAnimationFrame(r)}catch(e){}})()})();`}</Script>
-    </>
-  )
+    </StoryboardShell>
+  );
 }

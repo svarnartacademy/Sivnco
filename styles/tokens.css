@@ -1,0 +1,41 @@
+:root {
+  /* Core Surfaces */
+  --bg-obsidian: #0A0906;
+  --bg-elevated: #12100C;
+  --bg-paper: #F4F0E6;
+  --ink-light: #F0EDE6;
+  --ink-muted: rgba(240, 237, 230, 0.72);
+  --ink-dark: #14120E;
+  --ink-dark-muted: rgba(20, 18, 14, 0.70);
+
+  /* Brand & Structural Lines */
+  --accent-saffron: #D4600A;
+  --line-light: rgba(244, 240, 230, 0.22);
+  --line-solid: #F4F0E6;
+  --line-dark: rgba(20, 18, 14, 0.18);
+
+  /* Storyboard Theme Accents (scoped per route) */
+  --accent-deb: #0066FF;        /* Desi Energy Bar — Lightning Blue */
+  --accent-30sad: #5A189A;      /* 30-Sec Almond Drink — Royal Purple */
+  --accent-superfoods: #2D6A4F; /* Universal Master Pouch — Park Moss */
+  --accent-gifting: #D4AF37;    /* Festive Gifting — Calibrated Gold */
+
+  /* Typography */
+  --f-display: 'Doto', sans-serif;
+  --f-body: 'Urbanist', sans-serif;
+
+  /* Geometry */
+  --radius-none: 0px;
+  --border-struct: 1.5px solid var(--line-light);
+  --border-bold: 2px solid var(--line-solid);
+}
+
+/* Reduced motion guards */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

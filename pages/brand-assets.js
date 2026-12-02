@@ -175,7 +175,7 @@ export default function BrandAssets() {
           <div className="hero-meta">
             <div className="meta">
               <label>CLIENT</label>
-              <span>Jus Amazin</span>
+              <span>Jus'Amazin</span>
             </div>
             <div className="meta">
               <label>ROLE</label>

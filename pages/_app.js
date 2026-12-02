@@ -44,7 +44,7 @@ export default function App({ Component, pageProps }) {
       configurable: true
     });
 
-    // Cleanup Lenis on client-side route changes
+    // Cleanup Lenis and GSAP ScrollTrigger on client-side route changes
     const handleRouteChange = () => {
       if (window.lenis && typeof window.lenis.destroy === 'function') {
         try {
@@ -54,6 +54,14 @@ export default function App({ Component, pageProps }) {
           console.warn('Error destroying Lenis on route change:', e);
         }
       }
+      if (window.ScrollTrigger && typeof window.ScrollTrigger.getAll === 'function') {
+        try {
+          window.ScrollTrigger.getAll().forEach((t) => t.kill(true));
+        } catch (e) {
+          console.warn('Error cleaning up ScrollTrigger on route change:', e);
+        }
+      }
+      document.documentElement.classList.remove('lenis', 'lenis-smooth', 'lenis-stopped', 'lenis-scrolling');
     };
 
     Router.events.on('routeChangeStart', handleRouteChange);

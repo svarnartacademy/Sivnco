@@ -19,9 +19,9 @@ const SYSTEMS = [
     id: 'jus-amazin',
     number: '01',
     label: 'Packaging & Brand Architecture — FMCG Scope',
-    title: 'Jus Amazin Multi-SKU System',
+    title: 'Jus\'Amazin Multi-SKU System',
     subtitle: 'Industrial Packaging & Token Architecture',
-    body: `A design system is the decision you make once so you never have to make it again under deadline pressure. For Jus Amazin, I built the full packaging architecture from scratch across 7 product families and 85+ commercial SKUs: token layers, dieline anatomy, variant matrices, and press handoff governance.`,
+    body: `A design system is the decision you make once so you never have to make it again under deadline pressure. For Jus'Amazin, I built the full packaging architecture from scratch across 7 product families and 85+ commercial SKUs: token layers, dieline anatomy, variant matrices, and press handoff governance.`,
     layers: [
       { title: 'Packaging Dieline & Label Anatomy', items: ['Calibrated 3mm bleed margins, 4mm safe cut zones, and dedicated non-print cylinder gutters', 'Mandatory FSSAI legal text block templates (minimum 1.5mm x-height compliance)', 'Barcode quiet zones and contrast requirements for 100% scanner read rate on store floors'] },
       { title: 'Variant Matrices & Spot Colors', items: ['Pantone Matching System (PMS 3105C–3145C) for electric blue bar wraps and metallic substrates', 'Nut butter color codes: Emerald Green (Pistachio), Roasted Sienna (Almond), Warm Ochre (Peanut)', 'Substrate splitting: Transparent high-gloss BOPP labels for PET fitness tubs vs matte soft-touch for rigid gifting'] },
@@ -67,7 +67,7 @@ const PROCESS = [
 ]
 
 const PRESETS = [
-  { id: 'jusamazin', name: "Jus Amazin", accent: '#D4600A', radius: 18, borderOpacity: 0.15, font: 'Urbanist' },
+  { id: 'jusamazin', name: "Jus'Amazin", accent: '#D4600A', radius: 18, borderOpacity: 0.15, font: 'Urbanist' },
   { id: 'svarnart', name: 'Svarnart Academy', accent: '#C89B3C', radius: 32, borderOpacity: 0.22, font: 'Urbanist' },
   { id: 'sivnco', name: 'Sivnco Studio', accent: '#E8852A', radius: 40, borderOpacity: 0.12, font: 'Doto' },
 ]
@@ -381,7 +381,7 @@ export default function DesignSystems() {
             <p className="definition-text">
               &ldquo;A design system is the decision you make once so you never have to make it again under deadline pressure. It&apos;s not a collection of components — it&apos;s a set of principles made executable.&rdquo;
             </p>
-            <p className="definition-attr">— H P Shivaraj, Design & Communications Manager · Jus Amazin</p>
+            <p className="definition-attr">— H P Shivaraj, Design & Communications Manager · Jus'Amazin</p>
           </div>
           <p className="body-text rv2" style={{ marginTop: '2rem' }}>
             Most designers maintain visual consistency through taste and habit. A design system makes consistency mechanical — so that anyone who picks it up maintains quality, even under deadline pressure, even across 85+ commercial SKU variations, even when you&apos;re not in the room.

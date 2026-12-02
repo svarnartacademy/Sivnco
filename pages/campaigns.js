@@ -1,11 +1,11 @@
 import Head from 'next/head'
 import Link from 'next/link'
-import Script from 'next/script'
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import FluidAmbientCanvas from '../components/ui/FluidAmbientCanvas'
 import { getAudioEngine } from '../components/ui/TactileAudioEngine'
+import AlmondMilkStoryboard from '../components/storyboard/AlmondMilkStoryboard'
 
 // ─── DATA ───────────────────────────────────────────────────────────────────
 
@@ -19,7 +19,7 @@ const CAMPAIGNS = [
     subtitle: '30-Second Revolution',
     accent: '#0046FF',
     accentAlt: '#5A189A',
-    techTag: 'CASE_STUDY_04 // CATEGORY: FMCG_MARKETING_SYSTEMS',
+    techTag: 'Breaking the Plant-Milk Illusion',
     tldr: {
       brief: 'Break consumer illusion about what\'s inside their carton.',
       idea: 'Weaponize transparency — make the 30-second paste replace an 8-hour ritual on screen.'
@@ -33,37 +33,37 @@ const CAMPAIGNS = [
       {
         num: '01',
         header: 'The Collective Illusion',
-        tag: 'THE_TRANSPARENCY_TRAP',
+        tag: 'Breaking the Plant-Milk Illusion',
         body: 'Most people pick up almond milk because they trust the label. What they don\'t know — because there\'s no reason they would — is that the carton in their fridge is mostly water, emulsifiers, and thickeners. Maybe 2% almond, if that. The whole campaign started from asking: what if consumers could actually see that? What if we made the gap between the claim and the contents impossible to ignore?'
       },
       {
         num: '02',
         header: 'Creative Disruption',
-        tag: 'DISAPPEARING_ACTS',
+        tag: 'Collapsing the 8-Hour Ritual',
         body: 'The shift we needed to make was this: homemade almond milk is great, but nobody has time to soak, peel, blend, and strain on a Tuesday morning. The sachet collapses all of that into 30 seconds. The creative job was just to make that trade feel obvious — almost embarrassingly obvious. Show the 8-hour ritual disappearing. Let the convenience prove itself on screen.'
       },
       {
         num: '03',
         header: 'High-Velocity Conversion',
-        tag: 'THE_7_DAY_BLAST',
+        tag: 'Quick-Commerce Conversion',
         body: 'The 30-second film was built for quick commerce. At that scroll speed, you have maybe 3 seconds before someone keeps moving. We put the comparison right at the top — carton ingredients vs. what\'s in our sachet — and let the contrast do the selling. No spokesperson. No music. Just the visual argument, straight. The format was designed to communicate the comparison quickly.'
       },
       {
         num: '04',
         header: 'The Silent Attack',
-        tag: 'NOSTALGIC_DISRUPTIONS',
+        tag: 'The Silent Attack',
         body: 'The second film was for a different kind of person. Someone who finds the loud D2C energy exhausting and trusts brands that don\'t shout at them. It\'s all type — vintage typewriter style, clicking through the ingredient facts one by one. No voiceover, just the sound of keys and the text appearing. The kind of ad that feels more like a document than an advertisement. The creative intent was a quieter, information-led alternative.'
       },
       {
         num: '05',
         header: 'The Royal Pivot',
-        tag: 'CHROMATIC_RETAINING',
+        tag: 'The Royal Purple Pivot',
         body: 'The packaging and campaign needed a consistent visual direction. The original sachet design was fine — but "fine" loses on shelf. We went through a few rounds of testing before landing on the Royal Purple. It sounds like an odd call for a health product, but that\'s exactly what made it work. It stopped people. Purple doesn\'t exist in that category. Once they tried it and liked it, the color became the recall cue. That\'s how you build retention — not through messaging, but through recognition.'
       },
       {
         num: '06',
         header: 'Commercial Retrospective',
-        tag: 'STRATEGIC_SCALE',
+        tag: 'Commercial Reflection',
         body: 'The transparency argument worked. The numbers came in, and leadership confirmed it — new customers coming in specifically because of the ingredient comparison, orders scaling over the following month, and the rebrand giving the whole category a reason to exist. That\'s what happens when the creative is honest about the product instead of decorating it.'
       }
     ],
@@ -131,7 +131,7 @@ const CAMPAIGNS = [
     subtitle: 'Nostalgia with Rigour Underneath',
     accent: '#0066FF',
     accentAlt: '#FFB703',
-    techTag: 'CASE_STUDY_02 // CATEGORY: RETAIL_PACKAGING_SYSTEMS',
+    techTag: 'Desi Energy Bar: Structured Chaos',
     tldr: {
       brief: 'Make health food feel Indian, not imported.',
       idea: 'Structured Chaos — nostalgia as an asset, colour as a long-range weapon.'
@@ -145,7 +145,7 @@ const CAMPAIGNS = [
       {
         num: '01',
         header: 'The Plain Commodity Problem',
-        tag: 'THE_IDENTITY_GAP',
+        tag: 'The Category Gap',
         body: 'In its early stages, the product was trapped in a generic category template — visualized as a plain health bar lacking a distinct soul or reason to exist. It had no narrative muscle to define what it was or why it existed. The challenge was to transform an uncharacteristic functional food into an emotional, culturally grounded daily ritual for Indian families.'
       },
       {
@@ -157,13 +157,13 @@ const CAMPAIGNS = [
       {
         num: '03',
         header: 'Nostalgia as an Asset',
-        tag: 'VISUAL_FUSION_PLAYBOOK',
+        tag: 'Structured Chaos Strategy',
         body: 'For the kids, vibrant illustrations and custom characters — the kind of energy that makes a 7-year-old stop mid-aisle. For the adults buying it, something more layered: Lagori, Gully Cricket, the old Atlas Bicycle. Specifically the old Atlas — not the updated version, the one people of a certain age actually remember. The illustrations needed to trigger a real memory, not a generic one. That specificity is what made it land.'
       },
       {
         num: '04',
         header: 'The Long-Range Attack',
-        tag: 'CHROMATIC_BREAKTHROUGH',
+        tag: 'Lightning Blue Long-Range Presence',
         body: 'The illustration worked beautifully once someone was right in front of it. The problem was getting them there in the first place. From across the store, the earlier versions were getting lost in the noise. We tried a few directions — warmer tones, earthy colors — and none of them had the pull we needed from distance. The Lightning Blue came through trial and error. It was a risk, because it doesn\'t belong in the wellness category. That\'s exactly why it worked. You see it from across the store before you know what it is.'
       }
     ],
@@ -210,7 +210,7 @@ const CAMPAIGNS = [
     subtitle: 'De-Clinicalizing Wellness',
     accent: '#2ECC71',
     accentAlt: '#6B8F47',
-    techTag: 'CASE_STUDY_03 // CATEGORY: PACKAGING_SYSTEMS',
+    techTag: 'Floor-Aware Design: Universal Master Pouch',
     tldr: {
       brief: 'Turn compliance copy into a trust signal.',
       idea: 'Typography as the brand\'s argument for transparency — and a universal pouch system as a financial masterstroke.'
@@ -224,25 +224,25 @@ const CAMPAIGNS = [
       {
         num: '01',
         header: 'De-Clinicalizing Wellness',
-        tag: 'THE_MEDICINAL_TRAP',
+        tag: 'De-Clinicalizing Superfoods',
         body: 'The original packaging looked like something you\'d find behind a pharmacy counter. White, clinical, earnest in the wrong way. It communicated health but not lifestyle, and for a product that sits in premium retail, that gap matters. First thing to fix: make it look like something a person would actually want to have in their kitchen. The medicine shelf aesthetic had to go completely.'
       },
       {
         num: '02',
         header: 'Urban Escapism',
-        tag: 'THE_PUBLIC_PARK_PARADIGM',
+        tag: 'The Public Park Visual System',
         body: 'Urban consumers who buy superfoods are often chasing something — a bit of calm, a connection to something natural that daily city life doesn\'t give them. The design direction leaned into that. Natural backdrops, green open spaces — the kind of imagery that makes a person in a metro apartment feel momentarily like they\'re somewhere else. The product is still very much real food, but the packaging gives it a bit of breathing room.'
       },
       {
         num: '03',
         header: 'Creative Finance',
-        tag: 'THE_UNIVERSAL_HACK',
+        tag: 'Universal Master Pouch Format',
         body: 'Halfway through, the budget got tight. The original plan needed individual pouch prints for each SKU — that wasn\'t going to work anymore. Instead of scaling down the vision, I redesigned the entire approach: one master pouch format, with custom label overlays for each product. Saved money, actually made the shelf look more cohesive, and gave us the flexibility to add new products quickly. The constraint ended up being the better design decision.'
       },
       {
         num: '04',
         header: 'Floor-Aware Design',
-        tag: 'OPERATIONAL_ACCELERATION',
+        tag: 'Factory Alignment Speedup',
         body: 'I spent some time on the factory floor watching how the team was applying stickers. The process was slow and inconsistent — people were eyeballing placement, and it was costing hours. The fix was simple: build alignment guidelines directly into the label and packaging print. Not glamorous work, but watching the team go from 100 pouches an hour to 400+ was one of the more satisfying outcomes of this whole project. Good design has to work for the people making the product, not just the people buying it.'
       }
     ],
@@ -289,7 +289,7 @@ const CAMPAIGNS = [
     subtitle: 'Structural Unboxing & Artisanal Gold',
     accent: '#E0AA3E',
     accentAlt: '#8E2800',
-    techTag: 'CASE_STUDY_05 // CATEGORY: STRUCTURAL_PACKAGING_SYSTEMS',
+    techTag: 'Festive Gifting Architecture',
     tldr: {
       brief: 'Elevate clean nutrition into luxury festive and corporate giftware.',
       idea: 'Engineered rigid drawer boxes, gold-foiled mandalas, and dual aesthetics (Ethnic vs. Contemporary) commanding premium corporate price points.'
@@ -303,25 +303,25 @@ const CAMPAIGNS = [
       {
         num: '01',
         header: 'The Unboxing Choreography',
-        tag: 'STRUCTURAL_ERGONOMICS',
+        tag: 'Modular Box Architecture',
         body: 'Engineered sliding drawer trays with friction-fit tolerances and satin pull-ribbons. Designed interior die-cut cavities that hold heavy 125g glass jars firmly in place during courier transit without requiring unsightly bubble wrap.'
       },
       {
         num: '02',
         header: 'Dual Aesthetic Architecture',
-        tag: 'CHROMATIC_SEGMENTATION',
+        tag: 'Ethnic vs Contemporary Gifting',
         body: 'Built two distinct design tracks: Royal Crimson with sacred mandala geometry for traditional festive occasions, and Deep Amethyst Purple with minimalist Art Deco lines for corporate C-suite hampers.'
       },
       {
         num: '03',
         header: 'Sub-Millimeter Foil Craft',
-        tag: 'METALLIC_PRECISION',
+        tag: 'Spot Gold Foil Calibration',
         body: 'Hot-stamped metallic gold foils applied over soft-touch matte laminated rigid boards. Tolerances calibrated to 0.25pt vector strokes to prevent foil fill-in during mass automated print production runs.'
       },
       {
         num: '04',
         header: 'Universal Hamper Scalability',
-        tag: 'MODULAR_RETAIL',
+        tag: 'Corporate Hamper Flexibility',
         body: 'Standardized outer rigid footprints while engineering interchangeable inner card trays to host varying configurations — 2-jar sampler packs, 4-jar gourmet suites, or mixed pouch-and-jar gift assortments.'
       }
     ],
@@ -386,7 +386,7 @@ const CAMPAIGNS = [
     subtitle: 'Playful Nutrition & Scripted Motion',
     accent: '#FF6B6B',
     accentAlt: '#4D96FF',
-    techTag: 'CASE_STUDY_06 // CATEGORY: SUB_BRAND_&_GENERATIVE_MOTION',
+    techTag: 'Sub-Brand Architecture: Lil\'Stars & Mom2B',
     tldr: {
       brief: 'Create a clean-label kids sub-brand that wins kids\' imagination without alienating clean-conscious parents.',
       idea: 'Dual-target packaging design with illustrated animal characters, paired with prompt-engineered Veo motion animation.'
@@ -400,25 +400,25 @@ const CAMPAIGNS = [
       {
         num: '01',
         header: 'Dual-Audience Communication',
-        tag: 'TWO_TIER_SEMANTICS',
+        tag: 'Dual-Audience Communication',
         body: 'Eye-level illustrated animal characters capture the child\'s imagination, while prominent front-panel certified claims (100% Millets, No Maida, No Refined Sugar) deliver instant clinical reassurance to parents.'
       },
       {
         num: '02',
         header: 'Flavor Chromatic Coding',
-        tag: 'VISUAL_FLAVOR_MAP',
+        tag: 'Flavor Chromatic Coding',
         body: 'Vibrant, high-contrast color zoning across pancake boxes — Warm Cocoa for Choco Delight, Radiant Berry Magenta for Berry Blast, and Sunshine Gold for Natural Vanilla.'
       },
       {
         num: '03',
         header: 'Generative AI Motion Direction',
-        tag: 'VEO_PROMPT_ARCHITECTURE',
+        tag: 'Generative Motion Direction',
         body: 'Developed scene-by-scene cinematic prompts for Google Veo AI specifying lighting, camera trajectory, character weight, and tactile fluid dynamics for pancake batter pouring and butter drizzling.'
       },
       {
         num: '04',
         header: 'Sub-Brand Portfolio Cohesion',
-        tag: 'CROSS_FORMAT_SCALING',
+        tag: 'Sub-Brand Portfolio Cohesion',
         body: 'Harmonized visual branding between dry pancake box cartons and wet 200g glass jar nut spreads (Hazelnut Milk, Dark Chocolate PB, Jaggery Almond Butter) under one unmistakable identity.'
       }
     ],
@@ -483,7 +483,7 @@ const CAMPAIGNS = [
     subtitle: 'From 5ft FSUs to Dubai World Trade Centre',
     accent: '#06D6A0',
     accentAlt: '#118AB2',
-    techTag: 'CASE_STUDY_07 // CATEGORY: SPATIAL_&_RETAIL_ENVIRONMENT',
+    techTag: 'Physical Retail & Trade Environments',
     tldr: {
       brief: 'Dominate physical retail floors and international trade expos with structural merchandising assets.',
       idea: 'Engineered 5-foot wooden/acrylic Free Standing Display Units (FSUs), parasite checkout strips, and high-impact international exhibition pavilions.'
@@ -497,25 +497,25 @@ const CAMPAIGNS = [
       {
         num: '01',
         header: 'Structural Load Balancing',
-        tag: 'CAD_ENGINEERING',
+        tag: 'Structural Load Balancing',
         body: 'MDF and engineered composite construction calculated to support 50+ glass jars per tier without shelf deflection, with weighted base plates preventing tipping in high-footfall aisles.'
       },
       {
         num: '02',
         header: '20-Foot Eyeline Visibility',
-        tag: 'SPATIAL_SIGHTLINES',
+        tag: 'Sightline Optimization',
         body: 'Branded top canopy header angles calculated for supermarket aisle sightlines, ensuring the clean food proposition is recognized across a 20-foot radius.'
       },
       {
         num: '03',
         header: 'Impulse Hanging Parasite Strips',
-        tag: 'CHECKOUT_CONVERSION',
+        tag: 'Checkout Impulse Merchandising',
         body: 'Vertical hanging clip-strips engineered for high-density checkout placement, driving spontaneous trials of single-serve sachets and snack cans.'
       },
       {
         num: '04',
         header: 'International Pavilion Architecture',
-        tag: 'GLOBAL_EXHIBITIONS',
+        tag: 'International Trade Architecture',
         body: 'Modular exhibition stall architecture deployable at AAHAR Pragati Maidan and Dubai World Trade Centre, combining wet tasting bars, backlit product showcases, and private B2B negotiation lounges.'
       }
     ],
@@ -576,7 +576,7 @@ const CAMPAIGNS = [
 // ─── CSS ─────────────────────────────────────────────────────────────────────
 
 const CSS = `
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+*,*::before,*::after{box-sizing:border-box}
 :root{
   --cp-bg:#0A0906;--cp-white:#F0EDE6;--cp-accent:#D4600A;
   --cp-muted:rgba(240,237,230,0.5);--cp-border:rgba(240,237,230,0.08);
@@ -584,7 +584,7 @@ const CSS = `
   --D:'Doto',sans-serif;--S:'Urbanist',sans-serif;--M:'Urbanist',sans-serif;
 }
 html{scroll-behavior:smooth}
-body{background:var(--cp-bg);color:var(--cp-white);font-family:var(--S);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{background:var(--cp-bg);color:var(--cp-white);font-family:var(--S);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 
 
@@ -615,7 +615,7 @@ a{color:inherit;text-decoration:none}
 .cp-cam-link:hover,.cp-cam-link.active{opacity:1;border-bottom-color:var(--cp-accent)}
 
 /* CAMPAIGN SECTION */
-.cp-campaign{padding:12rem 0 8rem;border-bottom:1px solid var(--cp-border);position:relative}
+.cp-campaign{padding:12rem 0 8rem;border-bottom:1px solid var(--cp-border);position:relative;overflow-x:clip;scroll-margin-top:96px}
 .cp-c{max-width:1400px;margin:0 auto;padding:0 5vw}
 
 /* SECTION DIVIDER */
@@ -873,6 +873,44 @@ function ImagePlaceholder({ label, icon = 'image', accentColor }) {
   )
 }
 
+function ViewportVideo({ src, poster, muted = true, onClick, style }) {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el || typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            el.play().catch(() => {});
+          } else {
+            el.pause();
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  return (
+    <video
+      ref={videoRef}
+      src={src}
+      poster={poster}
+      autoPlay
+      loop
+      muted={muted}
+      playsInline
+      preload="metadata"
+      onClick={onClick}
+      style={style}
+    />
+  );
+}
+
 function RunwaySlot({ id, title, body, iconType, img, isVideo, videoSrc }) {
   const icons = {
     baseline: (
@@ -926,7 +964,7 @@ function RunwaySlot({ id, title, body, iconType, img, isVideo, videoSrc }) {
     <div className="cp-runway-slot">
       <div className="cp-runway-slot-img" style={(img || (isVideo && videoSrc)) ? { padding: 0, overflow: 'hidden', position: 'relative' } : {}}>
         {isVideo && videoSrc ? (
-          <video src={videoSrc} autoPlay loop muted playsInline preload="auto" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+          <ViewportVideo src={videoSrc} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
         ) : img ? (
           <img loading="lazy" src={img} alt={title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transition: 'transform 0.4s ease' }} />
         ) : (
@@ -950,29 +988,10 @@ function CampaignVideoPlayer({ src, poster, aspectClass }) {
 
   return (
     <div className={`cp-exec-media ${aspectClass}`} style={{ position: 'relative' }}>
-      <video
+      <ViewportVideo
         src={src}
         poster={poster}
-        autoPlay
-        loop
         muted={isMuted}
-        playsInline
-        preload="auto"
-        ref={el => {
-          if (el && !el.dataset.observed && typeof window !== 'undefined' && 'IntersectionObserver' in window) {
-            el.dataset.observed = 'true';
-            const obs = new IntersectionObserver(entries => {
-              entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                  el.play().catch(() => {});
-                } else {
-                  el.pause();
-                }
-              });
-            }, { threshold: 0.1 });
-            obs.observe(el);
-          }
-        }}
         onClick={e => {
           const v = e.currentTarget;
           if (v.paused) v.play();
@@ -1011,8 +1030,8 @@ function CampaignVideoPlayer({ src, poster, aspectClass }) {
 }
 
 function TestimonialsBlock({ testimonials, accent }) {
-  if (!testimonials.length) return null;
   const [filter, setFilter] = useState('all')
+  if (!testimonials.length) return null;
   const filters = [
     { key: 'all', label: 'Show All' },
     { key: 'leadership', label: 'Leadership' },
@@ -1111,6 +1130,64 @@ const RUNWAYS = {
 
 
 export default function Campaigns() {
+  useEffect(() => {
+    // Ensure stale Lenis scroll-lock or smooth-override classes from prior routes are cleared
+    document.documentElement.classList.remove('lenis', 'lenis-smooth', 'lenis-stopped', 'lenis-scrolling');
+
+    const cpvEls = Array.from(document.querySelectorAll('.cpv'));
+    if (window.innerWidth <= 900 || !('IntersectionObserver' in window)) {
+      cpvEls.forEach((el) => el.classList.add('vis'));
+    }
+
+    const obs = 'IntersectionObserver' in window
+      ? new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('vis');
+                obs.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.05 }
+        )
+      : null;
+
+    if (obs) {
+      cpvEls.forEach((el) => obs.observe(el));
+    }
+
+    const fallbackTimer = window.setTimeout(() => {
+      cpvEls.forEach((el) => el.classList.add('vis'));
+    }, 1500);
+
+    // Highlight active campaign in sticky nav on scroll if present
+    const links = document.querySelectorAll('.cp-cam-link');
+    const sections = document.querySelectorAll('.cp-campaign[id]');
+    let obs2 = null;
+    if (obs && links.length && sections.length) {
+      obs2 = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              links.forEach((l) => l.classList.remove('active'));
+              const active = document.querySelector(`.cp-cam-link[href="#${e.target.id}"]`);
+              if (active) active.classList.add('active');
+            }
+          });
+        },
+        { threshold: 0.3 }
+      );
+      sections.forEach((s) => obs2.observe(s));
+    }
+
+    return () => {
+      window.clearTimeout(fallbackTimer);
+      obs?.disconnect();
+      obs2?.disconnect();
+    };
+  }, []);
+
   return (
     <>
       <Head>
@@ -1128,8 +1205,6 @@ export default function Campaigns() {
         <link href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
         <style dangerouslySetInnerHTML={{ __html: CSS }} />
       </Head>
-
-      <Script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js" strategy="afterInteractive" />
 
       {/* NAV */}
       <Navbar />
@@ -1229,6 +1304,11 @@ export default function Campaigns() {
         <section key={cam.id} id={cam.id} className="cp-campaign">
           <div className="cp-cam-num cpv">{cam.num}</div>
           <div className="cp-c">
+            {cam.id === 'almond-milk' && (
+              <div className="mb-16">
+                <AlmondMilkStoryboard />
+              </div>
+            )}
 
             {/* ── Campaign Header ── */}
             <div className="cp-cam-header">
@@ -1413,47 +1493,6 @@ export default function Campaigns() {
 
       {/* FOOTER */}
       <Footer />
-
-      <Script id="cp-init" strategy="lazyOnload">{`
-        (function() {
-          function init() {
-            var obs = new IntersectionObserver(function(entries) {
-              entries.forEach(function(e) {
-                if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); }
-              });
-            }, { threshold: 0.05 });
-            document.querySelectorAll('.cpv').forEach(function(el) { obs.observe(el); });
-            setTimeout(function() {
-              document.querySelectorAll('.cpv').forEach(function(el) { el.classList.add('vis'); });
-            }, 2500);
-            if (window.innerWidth <= 900) {
-              document.querySelectorAll('.cpv').forEach(function(el) { el.classList.add('vis'); });
-            }
-            // Highlight active campaign in sticky nav on scroll
-            var links = document.querySelectorAll('.cp-cam-link');
-            var sections = document.querySelectorAll('.cp-campaign[id]');
-            var obs2 = new IntersectionObserver(function(entries) {
-              entries.forEach(function(e) {
-                if (e.isIntersecting) {
-                  links.forEach(function(l) { l.classList.remove('active'); });
-                  var active = document.querySelector('.cp-cam-link[href="#' + e.target.id + '"]');
-                  if (active) active.classList.add('active');
-                }
-              });
-            }, { threshold: 0.3 });
-            sections.forEach(function(s) { obs2.observe(s); });
-          }
-          if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
-          (function waitL() {
-            if (typeof Lenis === 'undefined') { setTimeout(waitL, 80); return; }
-            try {
-              var l = new Lenis({ duration: 1.2, smooth: true, smoothTouch: false });
-              function r(t) { l.raf(t); requestAnimationFrame(r); }
-              requestAnimationFrame(r);
-            } catch(e) {}
-          })();
-        })();
-      `}</Script>
     </>
   )
 }

@@ -20,7 +20,7 @@ const CAMPAIGN_VIDEOS = [
     subtitle: "Q-Commerce Conversion",
     src: "/videos/jusamazin/30-sec-almond-milk-compare.mp4",
     objective: "Drive direct purchase intent and visual comprehension of product utility on quick-commerce detail pages.",
-    rationale: "Quick-commerce shoppers decide in seconds. Traditional almond milk involves overnight soaking, grinding, and straining. This split-screen comparison eliminates that friction by showing how easily Jus Amazin's 100% Almond Milk Paste dissolves in water, turning a multi-hour process into a 30-second ritual.",
+    rationale: "Quick-commerce shoppers decide in seconds. Traditional almond milk involves overnight soaking, grinding, and straining. This split-screen comparison eliminates that friction by showing how easily Jus'Amazin's 100% Almond Milk Paste dissolves in water, turning a multi-hour process into a 30-second ritual.",
     channel: "Blinkit PDP, Zepto Product Carousel, Amazon A+ Content"
   },
   {
@@ -185,10 +185,10 @@ export default function Marketing(){
 <section className="mk-s"><div className="mk-c"><div className="mk-label mkv">Tracking</div><div className="mk-title mkv">Asset<br/><em>Metrics.</em></div><div className="mk-metrics mkv"><div className="mk-metric"><div className="mk-metric-n">3</div><div className="mk-metric-l">Competitors benchmarked: Slurrp Farm, Lo Foods, Yoga Bar</div></div><div className="mk-metric"><div className="mk-metric-n">25+</div><div className="mk-metric-l">E-commerce listings optimized across distribution networks</div></div></div></div></section>
 <section className="mk-s" style={{padding:0}}><div className="mk-gallery">{[
   {id:'photoshoot_session',alt:'Behind the Scenes Photoshoot Session',src:'/images/jusamazin/marketing/photoshoot_session.jpg'},
-  {id:'event_booth',alt:'Jus Amazin Pop-Up Event Booth',src:'/images/jusamazin/marketing/event_booth.jpg'},
+  {id:'event_booth',alt:'Jus\'Amazin Pop-Up Event Booth',src:'/images/jusamazin/marketing/event_booth.jpg'},
   {id:'jar_display',alt:'Product Jar Display on Retail Shelves',src:'/images/jusamazin/marketing/jar_display.jpg'},
-  {id:'delivery_truck_front',alt:'Jus Amazin Branded Delivery Vehicle',src:'/images/jusamazin/marketing/delivery_truck_front.jpg'},
-  {id:'delivery_truck_back',alt:'Jus Amazin Branded Delivery Vehicle (Rear Decals)',src:'/images/jusamazin/marketing/delivery_truck_back.jpg'},
+  {id:'delivery_truck_front',alt:'Jus\'Amazin Branded Delivery Vehicle',src:'/images/jusamazin/marketing/delivery_truck_front.jpg'},
+  {id:'delivery_truck_back',alt:'Jus\'Amazin Branded Delivery Vehicle (Rear Decals)',src:'/images/jusamazin/marketing/delivery_truck_back.jpg'},
   {id:'amazon_listing',alt:'Amazon Optimized Almond Butter Listing',src:'/images/jusamazin/jars/amazon_almond_butter.jpg'}
 ].map(g=>(<div key={g.id} className="mk-gal-item mkv" style={{position:'relative',overflow:'hidden'}}><img loading="lazy" src={g.src} alt={g.alt} style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/></div>))}</div></section>
 <section className="mk-s"><div className="mk-c"><div className="mk-label mkv">Voices</div><div className="mk-title mkv">Feedback<br/><em>Matrix.</em></div><div className="mk-fb-grid">{FEEDBACK.map((fb,i)=>(<div key={i} className="mk-fb-card mkv"><div className="mk-fb-q">&ldquo;{fb.q}&rdquo;</div><div><div className="mk-fb-n">{fb.n}</div><div className="mk-fb-r">{fb.r}</div></div></div>))}</div></div></section>
