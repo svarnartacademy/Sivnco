@@ -1,3 +1,4 @@
+import JusAmazinVisualStory from '../components/JusAmazinVisualStory';
 import Head from 'next/head'
 import Link from 'next/link'
 import { useState, useEffect, useRef } from 'react'
@@ -1251,6 +1252,7 @@ export default function Campaigns() {
           </div>
         </div>
       </div>
+      <JusAmazinVisualStory chapter="campaigns" />
 
       {/* CONCISE 6-PROJECT DIRECTORY */}
       <section style={{ maxWidth: '1200px', margin: '0 auto', padding: '3rem 5vw 4rem', borderBottom: '1px solid var(--cp-border)' }}>

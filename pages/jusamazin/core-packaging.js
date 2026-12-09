@@ -1,3 +1,4 @@
+import JusAmazinVisualStory from '../../components/JusAmazinVisualStory';
 import React, { useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -40,6 +41,7 @@ export default function CorePackagingPage() {
 
   return (
     <StoryboardShell storyboard={sb} accentColor="#2D6A4F">
+      <JusAmazinVisualStory chapter="packaging" />
       {/* ======================================================= */}
       {/* BLOCK 01: PANORAMIC TAXONOMY & RANGE CONTEXT             */}
       {/* ======================================================= */}

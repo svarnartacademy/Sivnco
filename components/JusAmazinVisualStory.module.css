@@ -1,0 +1,90 @@
+.story {
+  --visual-accent: #a14325;
+  --visual-paper: #f1e6d3;
+  background: var(--visual-paper);
+  color: #191612;
+  padding: clamp(2.6rem, 6vw, 6.3rem) clamp(1.1rem, 5.5vw, 5rem);
+  border-block: 1px solid #211c182e;
+}
+.saffron { --visual-paper: #f2e5d2; --visual-accent: #91411f; }
+.olive { --visual-paper: #e9ead9; --visual-accent: #36583f; }
+.blue { --visual-paper: #e7eaf3; --visual-accent: #304b87; }
+.plum { --visual-paper: #ede1e8; --visual-accent: #713657; }
+.inner { max-width: 1320px; margin: 0 auto; }
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  gap: clamp(1rem, 4vw, 4rem);
+  align-items: end;
+  border-top: 2px solid var(--visual-accent);
+  padding-top: clamp(.9rem, 2vw, 1.7rem);
+  margin-bottom: clamp(1.25rem, 3vw, 2.7rem);
+}
+.intro h2 {
+  margin: 0;
+  color: #191612;
+  font-family: Doto, Urbanist, sans-serif;
+  font-size: clamp(2rem, 5vw, 4.7rem);
+  font-weight: 900;
+  line-height: .99;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.intro p {
+  margin: 0;
+  max-width: 44ch;
+  color: #3b342a;
+  font: 550 clamp(.98rem, 1.45vw, 1.19rem)/1.55 Urbanist, system-ui, sans-serif;
+}
+.layout { display: grid; gap: clamp(1rem, 2.7vw, 2.4rem); }
+.layout:has(.details) { grid-template-columns: minmax(0, 2.25fr) minmax(0, 1fr); align-items: start; }
+.lead, .detail { margin: 0; min-width: 0; }
+.details { display: grid; gap: clamp(1rem, 2.1vw, 1.9rem); }
+.imageFrame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #211b1710;
+  aspect-ratio: 16 / 9;
+}
+.imageFrame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.detail .imageFrame { aspect-ratio: 1.65; }
+.lead figcaption, .detail figcaption {
+  display: block;
+  padding: .65rem 0 0;
+  color: #464034;
+  font: 600 .82rem/1.4 Urbanist, system-ui, sans-serif;
+}
+.links { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; border-top: 1px solid #211c1840; margin-top: 1.45rem; padding-top: .85rem; }
+.links a {
+  color: var(--visual-accent);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  font: 750 .96rem/1.5 Urbanist, system-ui, sans-serif;
+}
+.links a:focus-visible { outline: 2px solid var(--visual-accent); outline-offset: 3px; }
+:global(.ja-visual-hero) :global(.hero-title) { font-size: clamp(4.6rem, 10.2vw, 11rem); }
+:global(.ja-visual-hero) :global(.hero-sub) { max-width: min(46%, 490px); }
+.heroVisual {
+  width: min(45%, 690px);
+  position: absolute;
+  inset: auto max(4vw, calc((100vw - 1420px) / 2)) 14% auto;
+  z-index: 1;
+  transform: rotate(-3deg);
+  padding: .5rem .5rem 0;
+  background: #ebd4af;
+  box-shadow: 0 24px 90px #0009;
+}
+.heroVisual figcaption { padding: .5rem .25rem; }
+@media (max-width: 1100px) { .heroVisual { width: 41%; inset-inline-end: 4%; bottom: 13%; } }
+@media (max-width: 800px) {
+  :global(.ja-visual-hero) :global(.hero-title) { font-size: clamp(2.8rem, 13vw, 6.1rem); }
+  :global(.ja-visual-hero) :global(.hero-sub) { max-width: 100%; }
+  .heroVisual { position: relative; inset: auto; order: 3; transform: none; width: 100%; margin-top: 1.5rem; }
+  .intro, .layout:has(.details) { grid-template-columns: minmax(0, 1fr); }
+  .details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .details:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+  .lead figcaption, .detail figcaption { font-size: .78rem; }
+}
+@media (max-width: 430px) { .details { grid-template-columns: minmax(0, 1fr); } }

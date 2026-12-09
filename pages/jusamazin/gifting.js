@@ -1,3 +1,4 @@
+import JusAmazinVisualStory from '../../components/JusAmazinVisualStory';
 import React from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -40,6 +41,7 @@ export default function GiftingPage() {
 
   return (
     <StoryboardShell storyboard={sb} accentColor="#D4AF37">
+      <JusAmazinVisualStory chapter="gifting" />
       {/* ======================================================= */}
       {/* BLOCK 01: CONTRAST HERO (DEEP OBSIDIAN)                  */}
       {/* ======================================================= */}

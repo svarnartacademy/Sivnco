@@ -1,3 +1,4 @@
+import JusAmazinVisualStory from '../../components/JusAmazinVisualStory';
 import { useState } from 'react'
 import Head from 'next/head'
 import Link from 'next/link'
@@ -122,7 +123,8 @@ export default function Marketing(){
 <Script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js" strategy="afterInteractive"/>
 <Navbar backLink="/jusamazin" backLabel="← Case Study" />
 <div className="mk-hero"><div className="mk-hero-bg"/><div className="mk-hero-inner"><div className="br-label acid mb-3">■ 02 // MARKETING &amp; DIGITAL MEDIA · OMNICHANNEL DEPLOYMENT</div><h1><span>Marketing</span><br/>&amp; Digital<em>High-fidelity motion design for Blinkit & Amazon. Synthetic media, rapid experimentation, and color space triage.</em></h1></div></div>
-<section className="mk-s" style={{padding:0,borderBottom:'none'}}><div className="mk-pillars"><div className="mk-pill-left"><div className="mk-label mkv">Strategy</div><div className="mk-title mkv">Multimedia<br/><em>Workspace.</em></div><p className="mk-body mkv">The rapid experimentation engine powering digital asset deployment across every commerce channel.</p></div><div className="mk-pill-right">{PILLARS.map((p,i)=>(<div key={i} className="mk-pill-card mkv"><div className="mk-label">{`0${i+1}`}</div><h3>{p.h}</h3><p>{p.b}</p></div>))}</div></div></section>
+ <JusAmazinVisualStory chapter="marketing" />
+      <section className="mk-s" style={{padding:0,borderBottom:'none'}}><div className="mk-pillars"><div className="mk-pill-left"><div className="mk-label mkv">Strategy</div><div className="mk-title mkv">Multimedia<br/><em>Workspace.</em></div><p className="mk-body mkv">The rapid experimentation engine powering digital asset deployment across every commerce channel.</p></div><div className="mk-pill-right">{PILLARS.map((p,i)=>(<div key={i} className="mk-pill-card mkv"><div className="mk-label">{`0${i+1}`}</div><h3>{p.h}</h3><p>{p.b}</p></div>))}</div></div></section>
 <section className="mk-s"><div className="mk-c"><div className="mk-label mkv">Workflow</div><div className="mk-title mkv">Campaign<br/><em>Timeline.</em></div><div className="mk-timeline mkv"><div className="mk-tl-item"><div className="mk-tl-chan">BLINKIT</div><div className="mk-tl-desc">Pancake Mix video content production via VEED engine</div><div className="mk-tl-status">DEPLOYED</div></div><div className="mk-tl-item"><div className="mk-tl-chan">AMAZON</div><div className="mk-tl-desc">E-commerce listing updates and catalog enrichment</div><div className="mk-tl-status">DEPLOYED</div></div><div className="mk-tl-item"><div className="mk-tl-chan">FLIPKART</div><div className="mk-tl-desc">sRGB color profile triage for PCMBB 250g infographics</div><div className="mk-tl-status">RESOLVED</div></div></div></div></section>
 
 <section className="mk-v-section"><div className="mk-c">

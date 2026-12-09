@@ -1,3 +1,4 @@
+import JusAmazinVisualStory from '../../components/JusAmazinVisualStory';
 import Head from 'next/head'
 import Link from 'next/link'
 import Script from 'next/script'
@@ -217,6 +218,7 @@ export default function Mom2BPage() {
         </div>
       </div>
 
+       <JusAmazinVisualStory chapter="mom" />
       <section className="m2b-s">
         <div className="m2b-c">
           <div className="m2b-label m2bv">Strategic Intent</div>
