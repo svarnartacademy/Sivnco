@@ -64,8 +64,8 @@
   font: 750 .96rem/1.5 Urbanist, system-ui, sans-serif;
 }
 .links a:focus-visible { outline: 2px solid var(--visual-accent); outline-offset: 3px; }
-:global(.ja-visual-hero) :global(.hero-title) { font-size: clamp(4.6rem, 10.2vw, 11rem); }
-:global(.ja-visual-hero) :global(.hero-sub) { max-width: min(46%, 490px); }
+.heroHost :global(.hero-title) { font-size: clamp(4.6rem, 10.2vw, 11rem); }
+.heroHost :global(.hero-sub) { max-width: min(46%, 490px); }
 .heroVisual {
   width: min(45%, 690px);
   position: absolute;
@@ -79,8 +79,8 @@
 .heroVisual figcaption { padding: .5rem .25rem; }
 @media (max-width: 1100px) { .heroVisual { width: 41%; inset-inline-end: 4%; bottom: 13%; } }
 @media (max-width: 800px) {
-  :global(.ja-visual-hero) :global(.hero-title) { font-size: clamp(2.8rem, 13vw, 6.1rem); }
-  :global(.ja-visual-hero) :global(.hero-sub) { max-width: 100%; }
+  .heroHost :global(.hero-title) { font-size: clamp(2.8rem, 13vw, 6.1rem); }
+  .heroHost :global(.hero-sub) { max-width: 100%; }
   .heroVisual { position: relative; inset: auto; order: 3; transform: none; width: 100%; margin-top: 1.5rem; }
   .intro, .layout:has(.details) { grid-template-columns: minmax(0, 1fr); }
   .details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
