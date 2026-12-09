@@ -1,3 +1,4 @@
+import JusAmazinVisualStory from '../../components/JusAmazinVisualStory';
 import Head from 'next/head'
 import Link from 'next/link'
 import Script from 'next/script'
@@ -217,6 +218,7 @@ export default function SnacksPage() {
         </div>
       </div>
 
+       <JusAmazinVisualStory chapter="snacks" />
       <section className="sn-s">
         <div className="sn-c">
           <div className="sn-label snv">Strategic Intent</div>

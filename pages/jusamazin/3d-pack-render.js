@@ -1,3 +1,4 @@
+import JusAmazinVisualStory from '../../components/JusAmazinVisualStory';
 import Head from 'next/head'
 import Link from 'next/link'
 import Script from 'next/script'
@@ -142,6 +143,7 @@ export default function PackRender3D() {
         </div>
       </div>
 
+       <JusAmazinVisualStory chapter="spatial" />
       {/* INTRO */}
       <section className="pr-section">
         <div className="pr-c">
@@ -162,7 +164,7 @@ export default function PackRender3D() {
       </section>
 
       {/* FEATURED INTERACTIVE 3D PACK STUDIO */}
-      <div style={{ maxWidth: '1200px', margin: '0 auto 4rem', padding: '0 2rem' }}>
+      <div id="pack-studio" style={{ maxWidth: '1200px', margin: '0 auto 4rem', padding: '0 2rem' }}>
         <Interactive3DStudio
           title="Interactive Packaging Studio"
           eyebrow="SPATIAL VALIDATION ENGINE // REAL-TIME WEBGL"

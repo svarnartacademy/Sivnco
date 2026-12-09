@@ -1,3 +1,4 @@
+import JusAmazinVisualStory from '../../components/JusAmazinVisualStory';
 import Head from 'next/head'
 import Link from 'next/link'
 import Script from 'next/script'
@@ -207,6 +208,7 @@ export default function Jars() {
         </div>
       </div>
 
+       <JusAmazinVisualStory chapter="jars" />
       <section className="jr-s">
         <div className="jr-c">
           <div className="jr-label jrv">Strategy</div>

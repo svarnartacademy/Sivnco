@@ -1,3 +1,4 @@
+import JusAmazinVisualStory from '../../components/JusAmazinVisualStory';
 import Head from 'next/head'
 import Link from 'next/link'
 import Script from 'next/script'
@@ -217,6 +218,7 @@ export default function RetailPosPage() {
         </div>
       </div>
 
+       <JusAmazinVisualStory chapter="retail" />
       <section className="pos-s">
         <div className="pos-c">
           <div className="pos-label posv">Strategic Intent</div>

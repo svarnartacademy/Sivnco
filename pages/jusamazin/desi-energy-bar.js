@@ -1,3 +1,4 @@
+import JusAmazinVisualStory from '../../components/JusAmazinVisualStory';
 import React, { useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -11,6 +12,7 @@ export default function DesiEnergyBarPage() {
 
   return (
     <StoryboardShell storyboard={sb} accentColor="#0066FF">
+      <JusAmazinVisualStory chapter="desi" />
       {/* ======================================================= */}
       {/* BLOCK 02: RETAIL AUDIT (WARM ARCHIVAL PAPER #F4F0E6)     */}
       {/* ======================================================= */}

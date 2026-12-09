@@ -1,3 +1,4 @@
+import JusAmazinVisualStory from '../../components/JusAmazinVisualStory';
 import Head from 'next/head'
 import Link from 'next/link'
 import Script from 'next/script'
@@ -150,6 +151,7 @@ export default function Superfoods() {
         </div>
       </div>
 
+       <JusAmazinVisualStory chapter="superfoods" />
       <section className="sf-s" style={{padding:0,borderBottom:'none'}}>
         <div className="sf-pillars">
           <div className="sf-pill-left">

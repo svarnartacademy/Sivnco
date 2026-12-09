@@ -1,3 +1,5 @@
+import visualStyles from '../components/JusAmazinVisualStory.module.css';
+import JusAmazinVisualStory, { JusAmazinHeroVisual } from '../components/JusAmazinVisualStory';
 import Head from 'next/head'
 import Link from 'next/link'
 import Script from 'next/script'
@@ -322,10 +324,11 @@ export default function JusAmazin() {
       <Navbar />
 
       {/* HERO */}
-      <div className="hero" style={{position:'relative', overflow:'hidden'}}>
+      <div className={'hero ' + visualStyles.heroHost} style={{position:'relative', overflow:'hidden'}}>
         <FluidAmbientCanvas accentColor="rgba(212, 96, 10, 0.22)" secondaryColor="rgba(232, 133, 42, 0.1)" />
         {/* Animated gradient background replacing LiquidMetalBg */}
         <div style={{position:'absolute', inset:0, width:'100%', height:'100%', zIndex:0, background:'radial-gradient(ellipse at 30% 70%, rgba(212,96,10,0.25) 0%, transparent 50%), radial-gradient(ellipse at 70% 30%, rgba(232,133,42,0.15) 0%, transparent 50%), var(--ja-bg)', animation:'heroBgPulse 8s ease-in-out infinite'}} />
+        <JusAmazinHeroVisual />
         <div className="c" style={{position:'relative', zIndex:2}}>
           <div className="br-label acid mb-3 rv">■ 01 // FMCG BRAND &amp; PACKAGING ARCHITECTURE · JUS&apos;AMAZIN</div>
           <h1 className="hero-title rv" style={{transitionDelay:'.1s'}}>
@@ -342,6 +345,7 @@ export default function JusAmazin() {
         </div>
       </div>
 
+       <JusAmazinVisualStory chapter="overview" />
       {/* METRICS */}
       <div className="metrics">
         {METRICS.map((m,i)=>(

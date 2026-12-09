@@ -1,3 +1,4 @@
+import JusAmazinVisualStory from '../../components/JusAmazinVisualStory';
 import Head from 'next/head'
 import Link from 'next/link'
 import Script from 'next/script'
@@ -232,6 +233,7 @@ export default function LilstarsPage() {
         </div>
       </div>
 
+       <JusAmazinVisualStory chapter="lilstars" />
       <section className="ls-s">
         <div className="ls-c">
           <div className="ls-label lsv">Strategic Intent</div>
